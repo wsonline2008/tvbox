@@ -41,8 +41,8 @@ class Spider(Spider):
         result = {"class": [
         {"type_id": "20", "type_name": "推荐"},
         {"type_id": "21", "type_name": "国产"},
-        {"type_id": "22", "type_name": "主播"},
-        {"type_id": "24", "type_name": "24日无码"},
+        {"type_id": "22", "type_name": "偷拍"},
+        {"type_id": "23", "type_name": "23"},
         {"type_id": "27", "type_name": "27性感"},
         {"type_id": "28", "type_name": "28乱"},
         {"type_id": "29", "type_name": "29欧美"},
@@ -51,9 +51,9 @@ class Spider(Spider):
         {"type_id": "33", "type_name": "33丝袜"},
         {"type_id": "35", "type_name": "35自拍偷拍"},
         {"type_id": "36", "type_name": "36日本"},
-        {"type_id": "44", "type_name": "44剧情介绍"},
-        {"type_id": "56", "type_name": "56网爆"},
-        {"type_id": "57", "type_name": "57麻豆"},
+        {"type_id": "24", "type_name": "24"},
+        {"type_id": "25", "type_name": "25"},
+        {"type_id": "26", "type_name": "26"},
         {"type_id": "60", "type_name": "60明星换脸"},
         {"type_id": "61", "type_name": "61乱"},
         {"type_id": "62", "type_name": "62国丝"},
@@ -87,7 +87,7 @@ class Spider(Spider):
                 "vod_id": vod_id,
                 "vod_name": item["vod_name"],
                 "vod_pic": item["vod_pic"],
-                "vod_remarks": item["vod_id"]
+                "vod_remarks": item["vod_id"]+f'-{pg}'
             })
         '''videos.append({
             "vod_id": "https://video17.balecao.com/video/20220227/e0f64dfe84cbfe8c1367dfba2c689afd/index.m3u8",
