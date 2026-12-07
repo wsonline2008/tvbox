@@ -82,8 +82,8 @@ class Spider(Spider):
                 "vod_type": "2",
                 "vod_total": "3",
                 "vod_score": "4",
-                "vod_sub": pg,
-                "vod_name": item["vod_name"],
+                "vod_sub": "5",
+                "vod_name": pg+item["vod_name"],
                 "vod_pic": item["vod_pic"],
                 "vod_remarks": remarks
             })
