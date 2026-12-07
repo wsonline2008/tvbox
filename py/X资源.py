@@ -39,29 +39,19 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         result = {"class": [
-        {"type_id": "20", "type_name": "推荐"},
-        {"type_id": "21", "type_name": "国产"},
-        {"type_id": "22", "type_name": "偷拍"},
-        {"type_id": "23", "type_name": "23"},
-        {"type_id": "27", "type_name": "27性感"},
-        {"type_id": "28", "type_name": "28乱"},
-        {"type_id": "29", "type_name": "29欧美"},
-        {"type_id": "31", "type_name": "31三级"},
-        {"type_id": "32", "type_name": "32卡通"},
-        {"type_id": "33", "type_name": "33丝袜"},
-        {"type_id": "35", "type_name": "35自拍偷拍"},
-        {"type_id": "36", "type_name": "36日本"},
-        {"type_id": "24", "type_name": "24"},
-        {"type_id": "25", "type_name": "25"},
-        {"type_id": "26", "type_name": "26"},
-        {"type_id": "60", "type_name": "60明星换脸"},
-        {"type_id": "61", "type_name": "61乱"},
-        {"type_id": "62", "type_name": "62国丝"},
-        {"type_id": "64", "type_name": "64人妻"},
-        {"type_id": "65", "type_name": "65探花"},
-        {"type_id": "66", "type_name": "66同性恋"},
-        {"type_id": "29", "type_name": "35自拍偷拍"},
-        {"type_id": "29", "type_name": "35自拍偷拍"}
+        {"type_id": "20", "type_name": "20国"},
+        {"type_id": "21", "type_name": "21偷"},
+        {"type_id": "22", "type_name": "22妻"},
+        {"type_id": "23", "type_name": "23强"},
+        {"type_id": "24", "type_name": "24乱"},
+        {"type_id": "25", "type_name": "25学生"},
+        {"type_id": "26", "type_name": "26巨乳"},
+        {"type_id": "27", "type_name": "27自"},
+        {"type_id": "28", "type_name": "28群"},
+        {"type_id": "29", "type_name": "29港台"},
+        {"type_id": "30", "type_name": "30韩"},
+        {"type_id": "31", "type_name": "31变"},
+        {"type_id": "32", "type_name": "32动画"}
                             ],
                  }
         return result
@@ -87,7 +77,7 @@ class Spider(Spider):
                 "vod_id": vod_id,
                 "vod_name": item["vod_name"],
                 "vod_pic": item["vod_pic"],
-                "vod_remarks": item["vod_id"]
+                "vod_remarks": item["vod_id"]+f'={pg}'
             })
         '''videos.append({
             "vod_id": "https://video17.balecao.com/video/20220227/e0f64dfe84cbfe8c1367dfba2c689afd/index.m3u8",
