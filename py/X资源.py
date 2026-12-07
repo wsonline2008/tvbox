@@ -39,7 +39,7 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         result = {"class": [
-        {"type_id": "20", "type_name": "20国"},
+        {"type_id": "20", "type_name": "20国0"},
         {"type_id": "21", "type_name": "21偷"},
         {"type_id": "22", "type_name": "22妻"},
         {"type_id": "23", "type_name": "23强"},
@@ -77,14 +77,14 @@ class Spider(Spider):
                 "vod_id": vod_id,
                 "vod_name": item["vod_name"],
                 "vod_pic": item["vod_pic"],
-                "vod_remarks": item["vod_id"]+f'={pg}'
+                "vod_remarks": item["vod_id"]+f"={pg}"
             })
-        '''videos.append({
+        videos.append({
             "vod_id": "https://video17.balecao.com/video/20220227/e0f64dfe84cbfe8c1367dfba2c689afd/index.m3u8",
             "vod_name": "",
             "vod_pic": "https://www.baidu.com/img/flexible/logo/pc/result.png",
             "vod_remarks": ""
-        })'''
+        })
         return {
             "list": videos,
             "page": pg,
