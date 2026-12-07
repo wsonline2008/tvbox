@@ -39,7 +39,7 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         result = {"class": [
-        {"type_id": "20", "type_name": "20国"},
+        {"type_id": "20", "type_name": "20国0"},
         {"type_id": "21", "type_name": "21偷"},
         {"type_id": "22", "type_name": "22妻"},
         {"type_id": "23", "type_name": "23强"},
@@ -78,7 +78,7 @@ class Spider(Spider):
             #remarks=f"{item["vod_id"]}={pg}"
             videos.append({
                 "vod_id": vod_id,
-                "vod_year": pg,
+                "vod_score": pg,
                 "vod_name": item["vod_name"],
                 "vod_pic": item["vod_pic"],
                 "vod_remarks": remarks
