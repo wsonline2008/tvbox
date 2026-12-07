@@ -69,6 +69,7 @@ class Spider(Spider):
         limit=data["limit"]
         total=data["total"]
         arr=data["list"]
+        remarks=f"{item["vod_id"]}={pg}"
         for item in arr:
             vod_id = item["vod_play_url"]
             if any(word in item["vod_name"] for word in ban_list):
@@ -77,14 +78,14 @@ class Spider(Spider):
                 "vod_id": vod_id,
                 "vod_name": item["vod_name"],
                 "vod_pic": item["vod_pic"],
-                "vod_remarks": item["vod_id"]#+f"={pg}"
+                "vod_remarks": remarks
             })
-        videos.append({
+        '''videos.append({
             "vod_id": "https://video17.balecao.com/video/20220227/e0f64dfe84cbfe8c1367dfba2c689afd/index.m3u8",
             "vod_name": "",
             "vod_pic": "https://www.baidu.com/img/flexible/logo/pc/result.png",
             "vod_remarks": ""
-        })
+        })'''
         return {
             "list": videos,
             "page": pg,
