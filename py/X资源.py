@@ -39,7 +39,7 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         result = {"class": [
-        {"type_id": "20", "type_name": "20国0"},
+        {"type_id": "20", "type_name": "20国1"},
         {"type_id": "21", "type_name": "21偷"},
         {"type_id": "22", "type_name": "22妻"},
         {"type_id": "23", "type_name": "23强"},
@@ -69,7 +69,8 @@ class Spider(Spider):
         limit=data["limit"]
         total=data["total"]
         arr=data["list"]
-        remarks=f"{item["vod_id"]}={pg}"
+        #remarks=f"{item["vod_id"]}={pg}"
+        remarks=item["vod_id"]
         for item in arr:
             vod_id = item["vod_play_url"]
             if any(word in item["vod_name"] for word in ban_list):
