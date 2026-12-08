@@ -69,8 +69,8 @@ class Spider(Spider):
         limit=data["limit"]
         total=data["total"]
         arr=data["list"]
-        vodname=item["vod_name"].replace(" ", "")
         for item in arr:
+            vodname=item["vod_name"].replace(" ", "")
             if any(word in vodname for word in ban_list):
                 continue
             vod_id = item["vod_play_url"]
