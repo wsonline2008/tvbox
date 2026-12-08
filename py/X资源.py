@@ -69,8 +69,9 @@ class Spider(Spider):
         limit=data["limit"]
         total=data["total"]
         arr=data["list"]
+        vodname=item["vod_name"].replace(" ", "")
         for item in arr:
-            if any(word in item["vod_name"] for word in ban_list):
+            if any(word in vodname for word in ban_list):
                 continue
             vod_id = item["vod_play_url"]
             remarks=item["vod_id"]
@@ -83,7 +84,7 @@ class Spider(Spider):
                 "vod_total": "3",
                 "vod_score": "4",
                 "vod_sub": "5",
-                "vod_name": pg+item["vod_name"],
+                "vod_name": pg+vodname,
                 "vod_pic": item["vod_pic"],
                 "vod_remarks": remarks
             })
