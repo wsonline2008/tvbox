@@ -62,7 +62,7 @@ class Spider(Spider):
     def categoryContent(self, tid, pg, filter, extend):
         tag = tid
         ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥"}
-        urlstr=f'?pg={pg}&t={tag}' if int(pg)>1 else f'?t={tag}'
+        urlstr=f'?pg=2{pg}&t={tag}' if int(pg)>1 else f'?t={tag}'
         data = self.getjson(self.host+'/api/json.php'+urlstr)
         videos = []
         pagecount=data["pagecount"]
@@ -75,15 +75,8 @@ class Spider(Spider):
                 continue
             vod_id = item["vod_play_url"]
             remarks=item["vod_id"]
-            #remarks=remarks+f"{pg}"
-            #remarks=f"{item["vod_id"]}={pg}"
             videos.append({
                 "vod_id": vod_id,
-                "vod_continu": "1",
-                "vod_type": "2",
-                "vod_total": "3",
-                "vod_score": "4",
-                "vod_sub": "5",
                 "vod_name": pg+vodname,
                 "vod_pic": item["vod_pic"],
                 "vod_remarks": remarks
