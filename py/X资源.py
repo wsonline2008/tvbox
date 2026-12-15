@@ -1,6 +1,4 @@
 
-# coding=utf-8
-# !/usr/bin/python
 import sys
 import requests
 import re
@@ -40,15 +38,15 @@ class Spider(Spider):
         {"type_id": "20", "type_name": "20国"},
         {"type_id": "21", "type_name": "21偷"},
         {"type_id": "22", "type_name": "22妻"},
-        #{"type_id": "23", "type_name": "23强"},
-        #{"type_id": "24", "type_name": "24乱"},
-        #{"type_id": "25", "type_name": "25学生"},
-        #{"type_id": "26", "type_name": "26巨乳"},
-        #{"type_id": "27", "type_name": "27自"},
+        {"type_id": "23", "type_name": "23强"},
+        {"type_id": "24", "type_name": "24乱"},
+        {"type_id": "25", "type_name": "25学生"},
+        {"type_id": "26", "type_name": "26巨乳"},
+        {"type_id": "27", "type_name": "27自"},
         {"type_id": "28", "type_name": "28群"},
         {"type_id": "29", "type_name": "29港台"},
-        #{"type_id": "30", "type_name": "30韩"},
-        #{"type_id": "31", "type_name": "31变"},
+        {"type_id": "30", "type_name": "30韩"},
+        {"type_id": "31", "type_name": "31变"},
         {"type_id": "32", "type_name": "32动画"}
                             ],
                  }
@@ -60,45 +58,45 @@ class Spider(Spider):
     def categoryContent(self, tid, pg, filter, extend):
         tag = tid
         videos = []
-        videos.append({
-            "vod_id": "https://video17.balecao.com/video/20220227/e0f64dfe84cbfe8c1367dfba2c689afd/index.m3u8",
-            "vod_name": "",
-            "vod_pic": "https://www.baidu.com/img/flexible/logo/pc/result.png",
-            "vod_remarks": ""
-        })
-        return {
-            "list": videos,
-            "page": pg,
-            "pagecount": 999,
-            "limit": 20,
-            "total": 99999
-        }
-        #ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥"}
-        #urlstr=f'?pg={pg}&t={tag}' if int(pg)>1 else f'?t={tag}'
-        #data = self.getjson(self.host+'/api/json.php'+urlstr)
-        #pagecount=data["pagecount"]
-        #limit=data["limit"]
-        #total=data["total"]
-        #arr=data["list"]
-        #for item in arr:
-            #vodname=item["vod_name"].replace(" ","")
-            #if any(word in vodname for word in ban_list):
-                #continue
-            #vod_id = item["vod_play_url"]
-            #remarks=item["vod_id"]
-            #videos.append({
-                #"vod_id": vod_id,
-                #"vod_name": pg+vodname,
-                #"vod_pic": item["vod_pic"],
-                #"vod_remarks": remarks
-            #})
+        #videos.append({
+            #"vod_id": "https://video17.balecao.com/video/20220227/e0f64dfe84cbfe8c1367dfba2c689afd/index.m3u8",
+            #"vod_name": "",
+            #"vod_pic": "https://www.baidu.com/img/flexible/logo/pc/result.png",
+            #"vod_remarks": ""
+        #})
         #return {
             #"list": videos,
             #"page": pg,
-            #"pagecount": pagecount,
-            #"limit": limit,
-            #"total": total
+            #"pagecount": 999,
+            #"limit": 20,
+            #"total": 99999
         #}
+        ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥"}
+        urlstr=f'?pg={pg}&t={tag}' if int(pg)>1 else f'?t={tag}'
+        data = self.getjson(self.host+'/api/json.php'+urlstr)
+        pagecount=data["pagecount"]
+        limit=data["limit"]
+        total=data["total"]
+        arr=data["list"]
+        for item in arr:
+            vodname=item["vod_name"].replace(" ","")
+            if any(word in vodname for word in ban_list):
+                continue
+            vod_id = item["vod_play_url"]
+            remarks=item["vod_id"]
+            videos.append({
+                "vod_id": vod_id,
+                "vod_name": pg+vodname,
+                "vod_pic": item["vod_pic"],
+                "vod_remarks": remarks
+            })
+        return {
+            "list": videos,
+            "page": pg,
+            "pagecount": pagecount,
+            "limit": limit,
+            "total": total
+        }
 
     def detailContent(self, array):
         url = array[0]
