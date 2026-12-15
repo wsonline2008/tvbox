@@ -10,8 +10,6 @@ from requests import Session
 from base.spider import Spider
 from pyquery import PyQuery as pq
 from urllib.parse import quote, unquote,urljoin
-from Crypto.Cipher import AES
-from Crypto.Util.Padding import unpad
 sys.path.append('..') 
 
 class Spider(Spider):
@@ -39,7 +37,7 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         result = {"class": [
-        {"type_id": "20", "type_name": "20国"},
+        {"type_id": "20", "type_name": "20国1"},
         {"type_id": "21", "type_name": "21偷"},
         {"type_id": "22", "type_name": "22妻"},
         {"type_id": "23", "type_name": "23强"},
@@ -69,8 +67,14 @@ class Spider(Spider):
         limit=data["limit"]
         total=data["total"]
         arr=data["list"]
+        videos.append({
+            "vod_id": "https://video17.balecao.com/video/20220227/e0f64dfe84cbfe8c1367dfba2c689afd/index.m3u8",
+            "vod_name": "",
+            "vod_pic": "https://www.baidu.com/img/flexible/logo/pc/result.png",
+            "vod_remarks": ""
+        })
         for item in arr:
-            vodname=item["vod_name"]
+            vodname=item["vod_name"].replace(" ","")
             if any(word in vodname for word in ban_list):
                 continue
             vod_id = item["vod_play_url"]
@@ -81,12 +85,7 @@ class Spider(Spider):
                 "vod_pic": item["vod_pic"],
                 "vod_remarks": remarks
             })
-        videos.append({
-            "vod_id": "https://video17.balecao.com/video/20220227/e0f64dfe84cbfe8c1367dfba2c689afd/index.m3u8",
-            "vod_name": "",
-            "vod_pic": "https://www.baidu.com/img/flexible/logo/pc/result.png",
-            "vod_remarks": ""
-        })
+        
         return {
             "list": videos,
             "page": pg,
