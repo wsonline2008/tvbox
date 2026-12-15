@@ -47,7 +47,7 @@ class Spider(Spider):
     def homeContent(self, filter=None):
         return {
             "class": [
-                {"type_id": "20", "type_name": "20国8"},
+                {"type_id": "20", "type_name": "20国"},
                 {"type_id": "21", "type_name": "21偷"},
                 {"type_id": "22", "type_name": "22妻"},
                 {"type_id": "23", "type_name": "23强"},
@@ -84,31 +84,12 @@ class Spider(Spider):
             return self._empty_result(pg_num)
 
         videos = []
-        for item in data.get("list") or []:
-            if not isinstance(item, dict):
-                continue
-
-            # 3) vod_name 为 None 时不会崩溃
-            vod_name = (item.get("vod_name") or "").replace(" ", "")
-            if not vod_name:
-                continue
-            # 4) 敏感词过滤
-            if any(word in vod_name for word in self.BAN_KEYWORDS):
-                continue
-
-            play_url = item.get("vod_play_url") or ""
-            if not play_url:
-                continue
-
-            videos.append({
-                "vod_id": play_url,
-                # 5) 原代码 `pg + vod_name` 会把页码拼到名称前，
-                #    这里修复为仅保留名称；若确实要页码，改成 f"[{pg_num}]{vod_name}"
-                "vod_name": vod_name,
-                "vod_pic": item.get("vod_pic") or "",
-                "vod_remarks": str(item.get("vod_id") or ""),
-            })
-
+        videos.append({
+            "vod_id": "https://video17.balecao.com/video/20220227/e0f64dfe84cbfe8c1367dfba2c689afd/index.m3u8",
+            "vod_name": "",
+            "vod_pic": "https://www.baidu.com/img/flexible/logo/pc/result.png",
+            "vod_remarks": ""
+        })
         # 6) 所有数值字段做兜底，避免 KeyError
         return {
             "list": videos,
