@@ -35,7 +35,7 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         result = {"class": [
-        {"type_id": "20", "type_name": "20国"},
+        {"type_id": "20", "type_name": "20国2"},
         {"type_id": "21", "type_name": "21偷"},
         {"type_id": "22", "type_name": "22妻"},
         {"type_id": "23", "type_name": "23强"},
@@ -72,8 +72,9 @@ class Spider(Spider):
             #"total": 99999
         #}
         ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥"}
-        urlstr=f'?pg={pg}&t={tag}' if int(pg)>1 else f'?t={tag}'
-        data = self.getjson(self.host+'/api/json.php'+urlstr)
+        #urlstr=f'?pg={pg}&t={tag}' if int(pg)>1 else f'?t={tag}'
+        #data = self.getjson(self.host+'/api/json.php'+urlstr)
+        data = self.getjson(self.host+'/api/json.php')
         pagecount=data["pagecount"]
         limit=data["limit"]
         total=data["total"]
