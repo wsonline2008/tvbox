@@ -35,7 +35,7 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         result = {"class": [
-        {"type_id": "20", "type_name": "20国0"},
+        {"type_id": "20", "type_name": "20国5"},
         {"type_id": "21", "type_name": "21偷"},
         {"type_id": "22", "type_name": "22妻"},
         {"type_id": "23", "type_name": "23强"},
@@ -86,7 +86,7 @@ class Spider(Spider):
             remarks=item["vod_id"]
             videos.append({
                 "vod_id": vod_id,
-                "vod_name": vodname,
+                "vod_name": pg+vodname,
                 "vod_pic": item["vod_pic"],
                 "vod_remarks": remarks
             })
@@ -107,7 +107,7 @@ class Spider(Spider):
         return {"list": [vod]}
 
     def searchContent(self, key, quick, pg="1"):
-        pass
+        return {"list": []}
 
     def playerContent(self, flag, id, vipFlags):
         return {
@@ -118,15 +118,10 @@ class Spider(Spider):
         }
 
     def getjson(self, path):
-        rsp = self.session.get(f'{path}', timeout=5)
-        return rsp.json()
-          
-    def getpq(self, path):
         try:
-            rsp = self.session.get(f'{path}', timeout=5).text
-            return pq(rsp.encode('utf-8'))
+            rsp = self.session.get(f'{path}', timeout=5)
+            return rsp.json()
         except Exception as e:
             print(f"请求失败: , {str(e)}")
             return None
-    
 
