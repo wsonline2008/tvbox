@@ -37,7 +37,7 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         result = {"class": [
-        {"type_id": "20", "type_name": "20国0"},
+        {"type_id": "20", "type_name": "20国"},
         {"type_id": "21", "type_name": "21偷"},
         {"type_id": "22", "type_name": "22妻"},
         {"type_id": "23", "type_name": "23强"},
@@ -63,16 +63,24 @@ class Spider(Spider):
         urlstr=f'?pg={pg}&t={tag}' if int(pg)>1 else f'?t={tag}'
         data = self.getjson(self.host+'/api/json.php'+urlstr)
         videos = []
-        pagecount=data["pagecount"]
-        limit=data["limit"]
-        total=data["total"]
-        arr=data["list"]
-        '''videos.append({
+        videos.append({
             "vod_id": "https://video17.balecao.com/video/20220227/e0f64dfe84cbfe8c1367dfba2c689afd/index.m3u8",
             "vod_name": "",
             "vod_pic": "https://www.baidu.com/img/flexible/logo/pc/result.png",
             "vod_remarks": ""
-        })'''
+        })
+        return {
+            "list": videos,
+            "page": pg,
+            "pagecount": 999,
+            "limit": 20,
+            "total": 99999
+        }
+        pagecount=data["pagecount"]
+        limit=data["limit"]
+        total=data["total"]
+        arr=data["list"]
+        
         for item in arr:
             vodname=item["vod_name"].replace(" ","")
             if any(word in vodname for word in ban_list):
