@@ -59,7 +59,7 @@ class Spider(Spider):
 
     def categoryContent(self, tid, pg, filter, extend):
         tag = tid
-        #ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥"}
+        ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥"}
         urlstr=f'?pg={pg}&t={tag}' if int(pg)>1 else f'?t={tag}'
         data = self.getjson(self.host+'/api/json.php'+urlstr)
         videos = []
@@ -67,13 +67,13 @@ class Spider(Spider):
         limit=data["limit"]
         total=data["total"]
         arr=data["list"]
-        videos.append({
+        '''videos.append({
             "vod_id": "https://video17.balecao.com/video/20220227/e0f64dfe84cbfe8c1367dfba2c689afd/index.m3u8",
             "vod_name": "",
             "vod_pic": "https://www.baidu.com/img/flexible/logo/pc/result.png",
             "vod_remarks": ""
-        })
-        '''for item in arr:
+        })'''
+        for item in arr:
             vodname=item["vod_name"].replace(" ","")
             if any(word in vodname for word in ban_list):
                 continue
@@ -84,8 +84,7 @@ class Spider(Spider):
                 "vod_name": pg+vodname,
                 "vod_pic": item["vod_pic"],
                 "vod_remarks": remarks
-            })'''
-        
+            })
         return {
             "list": videos,
             "page": pg,
