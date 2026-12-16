@@ -79,10 +79,10 @@ class Spider(Spider):
                 continue
             vod_id = item["vod_play_url"]
             baseId = vod_id.rsplit("/", 2)[1]
-            if baseId in visited:
+            if baseId in self.visited:
                 continue
             else:
-                visited.append(baseId)
+                self.visited.append(baseId)
             remarks=item["vod_id"]
             videos.append({
                 "vod_id": vod_id,
