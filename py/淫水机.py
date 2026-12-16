@@ -37,19 +37,17 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         result = {"class": [
-        {"type_id": "20", "type_name": "20国0"},
-        {"type_id": "21", "type_name": "21偷"},
-        {"type_id": "22", "type_name": "22妻"},
-        {"type_id": "23", "type_name": "23强"},
-        {"type_id": "24", "type_name": "24乱"},
-        {"type_id": "25", "type_name": "25学生"},
-        {"type_id": "26", "type_name": "26巨乳"},
-        {"type_id": "27", "type_name": "27自"},
-        {"type_id": "28", "type_name": "28群"},
-        {"type_id": "29", "type_name": "29港台"},
-        {"type_id": "30", "type_name": "30韩"},
-        {"type_id": "31", "type_name": "31变"},
-        {"type_id": "32", "type_name": "32动画"}
+            {"type_id": "20", "type_name": "20偷"},
+            {"type_id": "21", "type_name": "21无"},
+            {"type_id": "22", "type_name": "22有"},
+            {"type_id": "23", "type_name": "23乱"},
+            {"type_id": "24", "type_name": "24妻"},
+            {"type_id": "25", "type_name": "25强"},
+            {"type_id": "26", "type_name": "26出"},
+            {"type_id": "27", "type_name": "27制服"},
+            {"type_id": "28", "type_name": "28群"},
+            {"type_id": "29", "type_name": "29欧美"},
+            {"type_id": "30", "type_name": "30动画"}
                             ],
                  }
         return result
