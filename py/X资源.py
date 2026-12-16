@@ -13,7 +13,7 @@ from urllib.parse import quote, unquote,urljoin
 sys.path.append('..') 
 
 class Spider(Spider):
-    
+    visited = set()
     def init(self, extend="{}"):
         self.host = "https://www.gdlsp.com"
         self.headers = {
@@ -59,7 +59,7 @@ class Spider(Spider):
 
     def categoryContent(self, tid, pg, filter, extend):
         tag = tid
-        ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥"}
+        ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥","写真"}
         urlstr=f'?pg={pg}&t={tag}' if int(pg)>1 else f'?t={tag}'
         data = self.getjson(self.host+'/api/json.php'+urlstr)
         videos = []
@@ -78,6 +78,11 @@ class Spider(Spider):
             if any(word in vodname for word in ban_list):
                 continue
             vod_id = item["vod_play_url"]
+            baseId = vod_id.rsplit("/", 2)[1]
+            if baseId in visited:
+                continue
+            else:
+                visited.append(baseId)
             remarks=item["vod_id"]
             videos.append({
                 "vod_id": vod_id,
