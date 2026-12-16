@@ -13,7 +13,7 @@ from urllib.parse import quote, unquote,urljoin
 sys.path.append('..') 
 
 class Spider(Spider):
-    visited = set()
+    visited = []
     def init(self, extend="{}"):
         self.host = "https://www.gdlsp.com"
         self.headers = {
