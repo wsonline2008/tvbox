@@ -62,7 +62,7 @@ class Spider(Spider):
     def categoryContent(self, tid, pg, filter, extend):
         tag = tid
         ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥","写真","黑虎","宾馆","公厕","漫展","unwanted","摄影","广场舞","厕所","权哥","寻欢","拉屎"}
-        data = ""
+        data = {}
         GDLSP_DIR = self.BASE_DIR / "gdlsp"
         GDLSP_DIR = GDLSP_DIR / tag
         json_path = GDLSP_DIR / f"{pg}.json"
