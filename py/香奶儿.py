@@ -15,7 +15,10 @@ sys.path.append('..')
 
 class Spider(Spider):
     visited = []
-    BASE_DIR = Path(__file__).resolve().parent
+    REPO = "wsonline2008/tvbox"
+    BRANCH = "master"
+    CDN_BASE = f"https://cdn.jsdelivr.net/gh/{REPO}@{BRANCH}"
+    RAW_BASE = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}"
     def init(self, extend="{}"):
         self.host = "https://www.gdlsp.com"
         self.headers = {
@@ -39,7 +42,7 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         result = {"class": [
-        {"type_id": "20", "type_name": "20国0"},
+        {"type_id": "20", "type_name": "20国"},
         {"type_id": "21", "type_name": "21偷"},
         {"type_id": "22", "type_name": "22妻"},
         {"type_id": "23", "type_name": "23强"},
@@ -62,12 +65,7 @@ class Spider(Spider):
     def categoryContent(self, tid, pg, filter, extend):
         tag = tid
         ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥","写真","黑虎","宾馆","公厕","漫展","unwanted","摄影","广场舞","厕所","权哥","寻欢","拉屎"}
-        data = {}
-        GDLSP_DIR = self.BASE_DIR / "gdlsp"
-        GDLSP_DIR = GDLSP_DIR / tag
-        json_path = GDLSP_DIR / f"{pg}.json"
-        with open(json_path, "r", encoding="utf-8") as f:
-            data = json.load(f)
+        data = self.load_json(tag, pg)
         videos = []
         pagecount=data["pagecount"]
         limit=data["limit"]
@@ -103,7 +101,23 @@ class Spider(Spider):
             "limit": limit,
             "total": total
         }
-
+    def load_json(self, tag, pg, timeout=15):
+        path = f"py/gdlsp/{tag}/{pg}.json"
+        # 先走 jsDelivr，失败再走 GitHub raw，谁通用谁
+        urls = [
+            f"{self.CDN_BASE}/{path}",
+            f"{self.RAW_BASE}/{path}",
+        ]
+        last_err = None
+        for url in urls:
+            try:
+                r = self.session.get(url, timeout=timeout)
+                r.raise_for_status()
+                return r.json()
+            except Exception as e:
+                last_err = e
+                continue
+        raise RuntimeError(f"全部源均失败: {last_err}")
     def detailContent(self, array):
         url = array[0]
         vod = {
