@@ -12,12 +12,14 @@ from pyquery import PyQuery as pq
 from urllib.parse import quote, unquote,urljoin
 from pathlib import Path
 sys.path.append('..') 
-
+#https://down.nigx.cn/raw.githubusercontent.com/wsonline2008/tvbox/refs/heads/main/0825.json
+#https://raw.githubusercontent.com/wsonline2008/tvbox/refs/heads/master/py/gdlsp/21.json
 class Spider(Spider):
     visited = []
     REPO = "wsonline2008/tvbox"
     BRANCH = "master"
     CDN_BASE = f"https://cdn.jsdelivr.net/gh/{REPO}@{BRANCH}"
+    NIG_BASE = f"https://down.nigx.cn/raw.githubusercontent.com/{REPO}/refs/heads/{BRANCH}"
     RAW_BASE = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}"
     def init(self, extend="{}"):
         self.host = "https://www.gdlsp.com"
@@ -110,6 +112,7 @@ class Spider(Spider):
             path = f"py/gdlsp/{tag}/{pg}.json"
         # 先走 jsDelivr，失败再走 GitHub raw，谁通用谁
         urls = [
+            f"{self.NIG_BASE}/{path}",
             f"{self.CDN_BASE}/{path}",
             f"{self.RAW_BASE}/{path}",
         ]
