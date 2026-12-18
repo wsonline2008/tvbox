@@ -104,7 +104,10 @@ class Spider(Spider):
             "total": total
         }
     def load_json(self, tag, pg, timeout=15):
-        path = f"py/gdlsp/{tag}/{pg}.json"
+        if tag==21:
+            path = f"py/gdlsp/{tag}.json"
+        else:
+            path = f"py/gdlsp/{tag}/{pg}.json"
         # 先走 jsDelivr，失败再走 GitHub raw，谁通用谁
         urls = [
             f"{self.CDN_BASE}/{path}",
