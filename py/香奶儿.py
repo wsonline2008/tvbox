@@ -106,7 +106,7 @@ class Spider(Spider):
             "total": total
         }
     def load_json(self, tag, pg, timeout=15):
-        if tag==21:
+        if tag==21 or tag=="21":
             path = f"py/gdlsp/{tag}.json"
         else:
             path = f"py/gdlsp/{tag}/{pg}.json"
