@@ -62,7 +62,13 @@ class Spider(Spider):
         return result
 
     def homeVideoContent(self):
-        pass
+        visited = list(self.visited)
+        try:
+            return self.categoryContent("20", 1, False, {})
+        except Exception:
+            return {"list": []}
+        finally:
+            self.visited = visited
 
     def categoryContent(self, tid, pg, filter, extend):
         tag = tid
