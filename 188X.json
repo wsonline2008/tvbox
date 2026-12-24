@@ -4,6 +4,7 @@
   ],
   "wallpaper": "https://qist.cc/api/api.php",
   "sites": [
+{"key": "花都影院","name": "花都影院","type": 3,"api": "./py/花都影院.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key": "drpy_js_豆瓣","name": "搜索 | 豆瓣[js]","type": 3,"api": "./lib/drpy2.min.js","ext": "./js/drpy.js","searchable": 1,"quickSearch": 0,"changeable": 0},
 {"key": "139fm多分类","name": "139fm多分类","type": 3,"api": "./py/139fm多分类.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "18","name": "18","type": 3,"api": "./py/18.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
@@ -35,7 +36,6 @@
 {"key": "推特","name": "推特","type": 3,"api": "./py/推特.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "熊猫","name": "熊猫","type": 3,"api": "./py/熊猫.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "色播聚合","name": "色播聚合","type": 3,"api": "./py/色播聚合.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
-{"key": "花都影院","name": "花都影院","type": 3,"api": "./py/花都影院.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "苹果视频","name": "苹果视频","type": 3,"api": "./py/苹果视频.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "葡萄5区","name": "葡萄5区","type": 3,"api": "./py/葡萄5区.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "锦鲤短剧","name": "锦鲤短剧","type": 3,"api": "./py/锦鲤短剧.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
