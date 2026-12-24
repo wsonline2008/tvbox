@@ -44,8 +44,8 @@ class Spider(Spider):
     def homeContent(self, filter):
         result = {}
         result = {"class": [
-            {"type_id": "21", "type_name": "21偷"},
             {"type_id": "20", "type_name": "20国"},
+            #{"type_id": "21", "type_name": "21偷"},
             {"type_id": "22", "type_name": "22妻"},
             {"type_id": "23", "type_name": "23强"},
             {"type_id": "24", "type_name": "24乱"},
