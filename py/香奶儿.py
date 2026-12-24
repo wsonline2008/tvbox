@@ -104,6 +104,7 @@ class Spider(Spider):
             remarks=item["vod_id"]
             videos.append({
                 "vod_id": vod_id,
+                "group_id":vod_id,
                 "vod_name": pg+vodname,
                 "vod_pic": item["vod_pic"],
                 "vod_remarks": remarks
