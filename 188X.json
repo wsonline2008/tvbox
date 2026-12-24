@@ -4,6 +4,7 @@
   ],
   "wallpaper": "https://qist.cc/api/api.php",
   "sites": [
+    {"key": "gdlsp","name": "香奶儿","type": 3,"api": "./py/香奶儿.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "花都影院","name": "花都影院","type": 3,"api": "./py/花都影院.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key": "drpy_js_豆瓣","name": "搜索 | 豆瓣[js]","type": 3,"api": "./lib/drpy2.min.js","ext": "./js/drpy.js","searchable": 1,"quickSearch": 0,"changeable": 0},
 {"key": "139fm多分类","name": "139fm多分类","type": 3,"api": "./py/139fm多分类.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
@@ -17,7 +18,6 @@
 {"key": "XJ","name": "XJ","type": 3,"api": "./py/XJ.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "Xzy","name": "Xzy88","type": 3,"api": "./py/X资源.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key": "msnii","name": "美少女","type": 3,"api": "./py/美少女.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
-    {"key": "gdlsp","name": "香奶儿","type": 3,"api": "./py/香奶儿.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key": "xrbsp","name": "淫水机","type": 3,"api": "./py/淫水机.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key": "kxgav","name": "白嫖","type": 3,"api": "./py/白嫖.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key": "afasu","name": "小湿妹","type": 3,"api": "./py/小湿妹.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
