@@ -65,7 +65,7 @@ class Spider(Spider):
         if str(pg) == "1" or getattr(self, "_last_tag", None) != str(tag):
             self.visited = []
         self._last_tag = str(tag)
-        ban_list = {"破解","坏蛋大叔"}
+        ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥","写真","黑虎","宾馆","公厕","漫展","摄影","广场舞","厕所","权哥","寻欢","拉屎","推油","破解","坏蛋大叔"}
         #pg=str(int(pg)+47)
         data = self.load_json(tag, pg)
         videos = []
