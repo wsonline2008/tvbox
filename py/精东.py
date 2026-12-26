@@ -96,7 +96,8 @@ class Spider(Spider):
                 "group_id":item["vod_id"],
                 "vod_name": pg+vodname,
                 "vod_pic": item["vod_pic"],
-                "vod_remarks": remarks
+                "vod_remarks": remarks,
+                "vod_class": item.get("vod_class", "")
             })
         return {
             "list": videos,
