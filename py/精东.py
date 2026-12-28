@@ -42,10 +42,25 @@ class Spider(Spider):
     def destroy(self):
         pass
     def homeContent(self, filter):
-        result = {}
         result = {"class": [
-            {"type_id": "1", "type_name": "1传媒"},
-            #{"type_id": "2", "type_name": "2日本"},
+            {"type_id": "91", "type_name": "91"},
+            {"type_id": "mini", "type_name": "mini"},
+            {"type_id": "乌鸦", "type_name": "乌鸦"},
+            {"type_id": "乐播", "type_name": "乐播"},
+            {"type_id": "传媒", "type_name": "传媒"},
+            {"type_id": "国产", "type_name": "国产"},
+            {"type_id": "开心鬼", "type_name": "开心鬼"},
+            {"type_id": "成人头条", "type_name": "成人头条"},
+            {"type_id": "麻豆", "type_name": "麻豆"},
+            {"type_id": "日仓1", "type_name": "日仓1"},
+            {"type_id": "日仓2", "type_name": "日仓2"},
+            {"type_id": "日仓3", "type_name": "日仓3"},
+            {"type_id": "日仓4", "type_name": "日仓4"},
+            {"type_id": "日仓5", "type_name": "日仓5"},
+            {"type_id": "日仓6", "type_name": "日仓6"},
+            {"type_id": "日仓7", "type_name": "日仓7"},
+            {"type_id": "日仓8", "type_name": "日仓8"},
+            {"type_id": "日仓9", "type_name": "日仓9"}
                             ],
                  }
         return result
@@ -53,65 +68,56 @@ class Spider(Spider):
     def homeVideoContent(self):
         visited = list(self.visited)
         try:
-            return self.categoryContent("20", 1, False, {})
+            return self.categoryContent("91", 1, False, {})
         except Exception:
             return {"list": []}
         finally:
             self.visited = visited
 
     def categoryContent(self, tid, pg, filter, extend):
-        tag = tid
+        tag = str(tid)
         # 刷新/切分类时重置去重记录，否则同一页第二次加载会被 visited 全部过滤成空
-        if str(pg) == "1" or getattr(self, "_last_tag", None) != str(tag):
+        if str(pg) == "1" or getattr(self, "_last_tag", None) != tag:
             self.visited = []
-        self._last_tag = str(tag)
-        ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥","写真","黑虎","宾馆","公厕","漫展","摄影","广场舞","厕所","权哥","寻欢","拉屎","推油","破解","坏蛋大叔"}
-        #pg=str(int(pg)+47)
+        self._last_tag = tag
+        ban_list = {"偷拍", "摄像头", "酒店", "探花","抄底","厕拍","盜撮","寻花","足交","女厕","盗摄","偷窥","写真","黑虎","宾馆","公厕","漫展","摄影","广场舞","厕所","权哥","寻欢","拉屎","推油","破解","坏蛋大叔","有码"}
         data = self.load_json(tag, pg)
+        arr = data.get("list", [])
+        total = len(arr)
+        limit = total
+        pagecount = 1
         videos = []
-        pagecount=data["pagecount"]
-        #pagecount=str(int(pagecount)-47)
-        limit=data["limit"]
-        total=data["total"]
-        arr=data["list"]
-        '''videos.append({
-            "vod_id": "https://video17.balecao.com/video/20220227/e0f64dfe84cbfe8c1367dfba2c689afd/index.m3u8",
-            "vod_name": "",
-            "vod_pic": "https://www.baidu.com/img/flexible/logo/pc/result.png",
-            "vod_remarks": ""
-        })'''
         for item in arr:
-            vodname=item["vod_name"].replace(" ","")
+            vodname = item.get("vod_name", "").replace(" ", "")
             if any(word in vodname for word in ban_list):
                 continue
-            vod_id = item["vod_play_url"]
-            baseId = vod_id.rsplit("/", 2)[1]
+            vod_id = item.get("vod_play_url", "")
+            baseId = item.get("vod_remarks") or vod_id.rsplit("/", 2)[1] if "/" in vod_id else vod_id
             if baseId in self.visited:
                 continue
-            else:
-                self.visited.append(baseId)
-            remarks=item["vod_id"]
+            self.visited.append(baseId)
             videos.append({
                 "vod_id": vod_id,
-                "group_id":item["vod_id"],
-                "vod_name": pg+vodname,
-                "vod_pic": item["vod_pic"],
-                "vod_remarks": remarks,
+                "group_id": item.get("vod_remarks") or item.get("vod_id", ""),
+                "vod_name": vodname,
+                "vod_pic": item.get("vod_pic", ""),
+                "vod_remarks": item.get("vod_duration", ""),
                 "vod_class": item.get("vod_class", "")
             })
         return {
             "list": videos,
-            "page": pg,
+            "page": 1,
             "pagecount": pagecount,
             "limit": limit,
             "total": total
         }
     def load_json(self, tag, pg, timeout=15):
-        if str(tag)=="20" or str(tag)=="21":
-            path = f"py/chujia/{tag}.json"
-        else:
-            path = f"py/chujia/{tag}/{pg}.json"
-        # 先走 jsDelivr，失败再走 GitHub raw，谁通用谁
+        cache = getattr(self, "_cache", None)
+        if cache is None:
+            cache = self._cache = {}
+        if str(tag) in cache:
+            return cache[str(tag)]
+        path = "py/chujia/%s.json" % quote(str(tag))
         urls = [
             f"{self.NIG_BASE}/{path}",
             f"{self.CDN_BASE}/{path}",
@@ -122,7 +128,9 @@ class Spider(Spider):
             try:
                 r = self.session.get(url, timeout=timeout)
                 r.raise_for_status()
-                return r.json()
+                data = r.json()
+                cache[str(tag)] = data
+                return data
             except Exception as e:
                 last_err = e
                 continue
