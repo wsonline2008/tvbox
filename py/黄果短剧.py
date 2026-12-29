@@ -29,6 +29,28 @@ class Spider(Spider):
     def manualVideoCheck(self):
         return True
 
+    _json_cache = None
+
+    def _load_json(self):
+        # 原创短剧已爬成 JSON 放接口仓库，手机连不上原站也能看
+        if Spider._json_cache is not None:
+            return Spider._json_cache
+        bases = [
+            'https://down.nigx.cn/raw.githubusercontent.com/wsonline2008/tvbox/refs/heads/master/',
+            'https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/',
+            'https://raw.githubusercontent.com/wsonline2008/tvbox/master/',
+        ]
+        for base in bases:
+            try:
+                rsp = self.fetch(base + 'py/huangguo/1.json', headers=self.headers)
+                data = json.loads(rsp.text)
+                Spider._json_cache = data.get('list', [])
+                return Spider._json_cache
+            except Exception as e:
+                self.log(f"黄果短剧JSON加载失败 {base}: {e}")
+        Spider._json_cache = []
+        return Spider._json_cache
+
     def _api(self, params):
         url = self.host + "/api.php/provide/vod/?" + urllib.parse.urlencode(params)
         rsp = self.fetch(url, headers=self.headers)
@@ -66,6 +88,19 @@ class Spider(Spider):
 
     def categoryContent(self, tid, pg, filter, extend):
         pg = int(pg)
+        if str(tid) == '1':
+            items = self._load_json()
+            if items:
+                limit = 60
+                start = (pg - 1) * limit
+                page_items = items[start:start + limit]
+                return {
+                    'list': [{k: it.get(k, '') for k in ('vod_id', 'vod_name', 'vod_pic', 'vod_remarks', 'vod_class', 'group_id')} for it in page_items],
+                    'page': pg,
+                    'pagecount': (len(items) + limit - 1) // limit,
+                    'limit': limit,
+                    'total': len(items),
+                }
         if pg == 1:
             url = f"{self.host}/index.php/vod/type/id/{tid}.html"
         else:
@@ -102,6 +137,9 @@ class Spider(Spider):
 
     def detailContent(self, ids):
         vid = str(ids[0])
+        for it in self._load_json():
+            if str(it.get('vod_id')) == vid:
+                return {'list': [it]}
         url = f"{self.host}/index.php/vod/detail/id/{vid}.html"
         page = self.fetch(url, headers=self.headers).text
         name = re.search(r'<h1 class="title">([^<]+)</h1>', page)
