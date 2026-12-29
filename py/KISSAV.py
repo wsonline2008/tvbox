@@ -37,6 +37,9 @@ class Spider(BaseSpider):
     def _parse_list(self, html):
         videos = []
         seen = set()
+        pics = {}
+        for m in re.finditer(r'href="/video/([^/"]+)/"[^>]*>\s*<img[^>]*(?:z-image-loader-url|x-image-loader-url)="([^"]+\.bnc)"', html):
+            pics.setdefault(m.group(1), m.group(2))
         # ld+json 里有标题和时长
         for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
             try:
@@ -60,7 +63,7 @@ class Spider(BaseSpider):
                 videos.append({
                     'vod_id': slug,
                     'vod_name': item.get('name', ''),
-                    'vod_pic': '',
+                    'vod_pic': pics.get(slug, ''),
                     'vod_remarks': remarks,
                     'group_id': slug,
                 })

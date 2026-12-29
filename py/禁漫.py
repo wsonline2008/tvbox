@@ -53,10 +53,10 @@ class Spider(BaseSpider):
         videos = []
         seen = set()
         pattern = re.compile(
-            r'href="/(mv|cartoon|drama)/detail/(\d+)"[^>]*>\s*<img[^>]*alt="([^"]*)"[^>]*>.*?'
+            r'href="/(mv|cartoon|drama)/detail/(\d+)"[^>]*>\s*<img[^>]*data-src="([^"]*)"[^>]*alt="([^"]*)"[^>]*>.*?'
             r'<span class="jm-vcard__dur">([^<]*)</span>', re.S)
         for m in pattern.finditer(text):
-            kind, vid, name, dur = m.group(1), m.group(2), m.group(3), m.group(4)
+            kind, vid, pic, name, dur = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)
             key = f'{kind}:{vid}'
             if key in seen:
                 continue
@@ -64,7 +64,7 @@ class Spider(BaseSpider):
             videos.append({
                 'vod_id': key,
                 'vod_name': html_lib.unescape(name),
-                'vod_pic': '',
+                'vod_pic': pic,
                 'vod_remarks': dur.strip(),
                 'group_id': key,
             })
