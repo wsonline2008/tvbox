@@ -91,14 +91,11 @@ class Spider(Spider):
         if str(tid) == '1':
             items = self._load_json()
             if items:
-                limit = 60
-                start = (pg - 1) * limit
-                page_items = items[start:start + limit]
                 return {
-                    'list': [{k: it.get(k, '') for k in ('vod_id', 'vod_name', 'vod_pic', 'vod_remarks', 'vod_class', 'group_id')} for it in page_items],
-                    'page': pg,
-                    'pagecount': (len(items) + limit - 1) // limit,
-                    'limit': limit,
+                    'list': [{k: it.get(k, '') for k in ('vod_id', 'vod_name', 'vod_pic', 'vod_remarks', 'vod_class', 'group_id')} for it in items],
+                    'page': 1,
+                    'pagecount': 1,
+                    'limit': len(items),
                     'total': len(items),
                 }
         if pg == 1:
