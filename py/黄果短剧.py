@@ -29,12 +29,12 @@ class Spider(Spider):
     def manualVideoCheck(self):
         return True
 
-    _json_cache = None
+    _json_cache = {}
 
-    def _load_json(self):
+    def _load_json(self, name='1.json'):
         # 原创短剧已爬成 JSON 放接口仓库，手机连不上原站也能看
-        if Spider._json_cache is not None:
-            return Spider._json_cache
+        if name in Spider._json_cache:
+            return Spider._json_cache[name]
         bases = [
             'https://down.nigx.cn/raw.githubusercontent.com/wsonline2008/tvbox/refs/heads/master/',
             'https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/',
@@ -42,14 +42,14 @@ class Spider(Spider):
         ]
         for base in bases:
             try:
-                rsp = self.fetch(base + 'py/huangguo/1.json', headers=self.headers)
+                rsp = self.fetch(base + 'py/huangguo/' + name, headers=self.headers)
                 data = json.loads(rsp.text)
-                Spider._json_cache = data.get('list', [])
-                return Spider._json_cache
+                Spider._json_cache[name] = data.get('list', [])
+                return Spider._json_cache[name]
             except Exception as e:
-                self.log(f"黄果短剧JSON加载失败 {base}: {e}")
-        Spider._json_cache = []
-        return Spider._json_cache
+                self.log(f"黄果短剧JSON加载失败 {base}{name}: {e}")
+        Spider._json_cache[name] = []
+        return Spider._json_cache[name]
 
     def _api(self, params):
         url = self.host + "/api.php/provide/vod/?" + urllib.parse.urlencode(params)
@@ -76,6 +76,9 @@ class Spider(Spider):
             ]
         except Exception as e:
             self.log(f"黄果短剧分类获取出错: {e}")
+        if not result['class']:
+            result['class'] = [{'type_id': '1', 'type_name': '原创短剧'}]
+        result['class'].append({'type_id': 'dup', 'type_name': '单集疑似重复'})
         try:
             result['list'] = self.homeVideoContent()['list']
         except Exception as e:
@@ -88,8 +91,8 @@ class Spider(Spider):
 
     def categoryContent(self, tid, pg, filter, extend):
         pg = int(pg)
-        if str(tid) == '1':
-            items = self._load_json()
+        if str(tid) in ('1', 'dup'):
+            items = self._load_json('dup.json' if str(tid) == 'dup' else '1.json')
             if items:
                 return {
                     'list': [{k: it.get(k, '') for k in ('vod_id', 'vod_name', 'vod_pic', 'vod_remarks', 'vod_class', 'group_id')} for it in items],
