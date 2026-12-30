@@ -78,7 +78,6 @@ class Spider(Spider):
             self.log(f"黄果短剧分类获取出错: {e}")
         if not result['class']:
             result['class'] = [{'type_id': '1', 'type_name': '原创短剧'}]
-        result['class'].append({'type_id': 'dup', 'type_name': '单集疑似重复'})
         try:
             result['list'] = self.homeVideoContent()['list']
         except Exception as e:
@@ -91,8 +90,8 @@ class Spider(Spider):
 
     def categoryContent(self, tid, pg, filter, extend):
         pg = int(pg)
-        if str(tid) in ('1', 'dup'):
-            items = self._load_json('dup.json' if str(tid) == 'dup' else '1.json')
+        if str(tid) == '1':
+            items = self._load_json('1.json')
             if items:
                 return {
                     'list': [{k: it.get(k, '') for k in ('vod_id', 'vod_name', 'vod_pic', 'vod_remarks', 'vod_class', 'group_id')} for it in items],
