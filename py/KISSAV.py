@@ -1,152 +1,98 @@
 # coding=utf-8
-import re
+import sys
+sys.path.append('..')
+from base.spider import Spider
 import json
-from urllib.parse import quote
-from base.spider import Spider as BaseSpider
 
 
-class Spider(BaseSpider):
+class Spider(Spider):
+    # KISSAV 无码（数据已爬成 JSON 放接口仓库，手机连不上原站也能看）
+    # 新作全部过滤有码/破解后只剩无码，封面 .bnc 由 APP 解密
+
     def getName(self):
         return 'KISSAV'
 
     def init(self, extend=''):
         self.host = 'https://kissavs.com'
         self.headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+            'User-Agent': 'Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36',
             'Referer': self.host + '/',
         }
-        self.categories = [
-            ('new', '新作', '/av/new/'),
-            ('hot', '东京热', '/hotmovies/alwayshot/'),
-            ('uncensored', '无码', '/av/theme/uncensored/update/'),
-            ('chinese-subtitle', '中文字幕', '/av/theme/chinese-subtitle/update/'),
-            ('uniform', '制服', '/av/theme/uniform/update/'),
-            ('pantyhose', '丝袜', '/av/theme/pantyhose/update/'),
-            ('roleplay', '角色剧情', '/av/theme/roleplay/update/'),
-            ('lesbian', '女同', '/av/theme/lesbian/update/'),
-            ('group-sex', '群交', '/av/theme/group-sex/update/'),
-            ('pov', 'POV', '/av/theme/pov/update/'),
-            ('hidden-cam', '偷拍', '/av/theme/hidden-cam/update/'),
-            ('bdsm', 'BDSM', '/av/theme/bdsm/update/'),
-            ('sex-only', '纯做', '/av/theme/sex-only/update/'),
+
+    def isVideoFormat(self, url):
+        return False
+
+    def manualVideoCheck(self):
+        return True
+
+    _json_cache = None
+
+    def _load_json(self):
+        if Spider._json_cache is not None:
+            return Spider._json_cache
+        bases = [
+            'https://down.nigx.cn/raw.githubusercontent.com/wsonline2008/tvbox/refs/heads/master/',
+            'https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/',
+            'https://raw.githubusercontent.com/wsonline2008/tvbox/master/',
         ]
-
-    def _fetch(self, path):
-        return self.fetch(self.host + path, headers=self.headers).text
-
-    def _parse_list(self, html):
-        videos = []
-        seen = set()
-        pics = {}
-        for m in re.finditer(r'href="/video/([^/"]+)/"[^>]*>\s*<img[^>]*(?:z-image-loader-url|x-image-loader-url)="([^"]+\.bnc)"', html):
-            pics.setdefault(m.group(1), m.group(2))
-        # ld+json 里有标题和时长
-        for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+        for base in bases:
             try:
-                data = json.loads(m.group(1))
-            except Exception:
-                continue
-            elements = (data.get('mainEntity') or {}).get('itemListElement') or []
-            for el in elements:
-                item = el.get('item') or {}
-                url = item.get('url') or ''
-                slug = url.rstrip('/').rsplit('/', 1)[-1]
-                if not slug or slug in seen:
-                    continue
-                seen.add(slug)
-                duration = item.get('duration') or ''
-                dm = re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', duration)
-                remarks = ''
-                if dm:
-                    h, mi, s = (int(dm.group(i) or 0) for i in (1, 2, 3))
-                    remarks = f'{h}:{mi:02d}:{s:02d}' if h else f'{mi}:{s:02d}'
-                videos.append({
-                    'vod_id': slug,
-                    'vod_name': item.get('name', ''),
-                    'vod_pic': pics.get(slug, ''),
-                    'vod_remarks': remarks,
-                    'group_id': slug,
-                })
-        if videos:
-            return videos
-        # 兜底: 卡片解析
-        for m in re.finditer(r'href="/video/([^/"]+)/"[^>]*>\s*<img[^>]*alt="([^"]*)"', html):
-            slug, name = m.group(1), m.group(2)
-            if slug in seen:
-                continue
-            seen.add(slug)
-            videos.append({'vod_id': slug, 'vod_name': name, 'vod_pic': '', 'vod_remarks': '', 'group_id': slug})
-        return videos
+                rsp = self.fetch(base + 'py/kissav/1.json', headers=self.headers)
+                data = json.loads(rsp.text)
+                Spider._json_cache = data.get('list', [])
+                return Spider._json_cache
+            except Exception as e:
+                self.log(f"KISSAV JSON加载失败 {base}: {e}")
+        Spider._json_cache = []
+        return Spider._json_cache
 
-    def _page_count(self, html):
-        pages = [int(p) for p in re.findall(r'/page/(\d+)/', html)]
-        return max(pages) if pages else 1
+    def _item(self, it):
+        return {
+            'vod_id': str(it.get('vod_id', '')),
+            'vod_name': it.get('vod_name', ''),
+            'vod_pic': it.get('vod_pic', ''),
+            'vod_remarks': it.get('vod_remarks', ''),
+            'vod_class': it.get('vod_class', ''),
+            'group_id': str(it.get('group_id', it.get('vod_id', ''))),
+        }
 
     def homeContent(self, filter):
-        classes = [{'type_id': cid, 'type_name': name} for cid, name, _ in self.categories]
+        result = {'class': [{'type_id': 'uncensored', 'type_name': '无码'}], 'list': []}
         try:
-            html = self._fetch('/av/new/')
-            videos = self._parse_list(html)
-        except Exception:
-            videos = []
-        return {'class': classes, 'list': videos}
+            result['list'] = self.homeVideoContent()['list']
+        except Exception as e:
+            self.log(f"KISSAV首页获取出错: {e}")
+        return result
 
     def homeVideoContent(self):
-        html = self._fetch('/av/new/')
-        return {'list': self._parse_list(html)}
+        return {'list': [self._item(it) for it in self._load_json()[:60]]}
 
     def categoryContent(self, tid, pg, filter, extend):
-        pg = int(pg)
-        path = dict((cid, p) for cid, _, p in self.categories).get(tid, '/av/new/')
-        if pg > 1:
-            path = path + f'page/{pg}/'
-        html = self._fetch(path)
-        videos = self._parse_list(html)
+        items = self._load_json()
         return {
-            'list': videos,
-            'page': pg,
-            'pagecount': self._page_count(html),
-            'limit': len(videos),
-            'total': len(videos) * self._page_count(html),
+            'list': [self._item(it) for it in items],
+            'page': 1,
+            'pagecount': 1,
+            'limit': len(items),
+            'total': len(items),
         }
 
     def detailContent(self, ids):
-        slug = ids[0]
-        html = self._fetch(f'/video/{slug}/')
-        title = ''
-        m = re.search(r'<title>([^<]+)</title>', html)
-        if m:
-            title = m.group(1).split('|')[0].strip()
-        pic = ''
-        m = re.search(r'"thumbnailUrl":\s*"([^"]+)"', html)
-        if m:
-            pic = m.group(1)
-        m3u8 = ''
-        m = re.search(r'(https?://[^"\']+\.m3u8[^"\']*)', html)
-        if m:
-            m3u8 = m.group(1)
-        vod = {
-            'vod_id': slug,
-            'vod_name': title,
-            'vod_pic': pic,
-            'vod_remarks': '',
-            'vod_play_from': 'KISSAV',
-            'vod_play_url': f'播放${m3u8}' if m3u8 else '',
-            'group_id': slug,
-        }
-        return {'list': [vod]}
+        vid = str(ids[0])
+        for it in self._load_json():
+            if str(it.get('vod_id')) == vid:
+                return {'list': [it]}
+        return {'list': []}
 
     def searchContent(self, key, quick, pg='1'):
-        pg = int(pg)
-        path = f'/search/{quote(key)}/'
-        if pg > 1:
-            path += f'page/{pg}/'
-        html = self._fetch(path)
-        videos = self._parse_list(html)
+        key = (key or '').strip().lower()
+        videos = [self._item(it) for it in self._load_json()
+                  if key in str(it.get('vod_name', '')).lower()
+                  or key in str(it.get('vod_id', '')).lower()]
         return {
             'list': videos,
-            'page': pg,
-            'pagecount': self._page_count(html),
+            'page': 1,
+            'pagecount': 1,
             'limit': len(videos),
             'total': len(videos),
         }
@@ -157,3 +103,9 @@ class Spider(BaseSpider):
             'url': id,
             'header': {'Referer': self.host + '/', 'User-Agent': self.headers['User-Agent']},
         }
+
+    def localProxy(self, param):
+        return None
+
+    def destroy(self):
+        pass
