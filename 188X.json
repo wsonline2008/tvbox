@@ -59,7 +59,15 @@
     {"key": "cc","name": "请勿相信视频中任何广告","type": 3,"api": "./lib/drpy2.min.js","ext": "./js/drpy.js"},
     {"key":"cosplayporntube","name":"CosplayPornTubeCosplay","type":3,"api":"./py/CosplayPornTube.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
     {"key":"nudecosplaygirls","name":"NudeCosplayGirlsCosplay","type":3,"api":"./py/NudeCosplayGirls.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
-    {"key":"pornxp","name":"PornXPCosplay","type":3,"api":"./py/PornXP.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1}
+    {"key":"pornxp","name":"PornXPCosplay","type":3,"api":"./py/PornXP.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+    {"key":"mrsexe","name":"MrSexe法国","type":3,"api":"./py/MrSexe.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+    {"key":"xfrenchies","name":"XFrenchies法国","type":3,"api":"./py/XFrenchies.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+    {"key":"sexetag","name":"SexeTag法国","type":3,"api":"./py/SexeTag.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+    {"key":"referencesexe","name":"ReferenceSexe法国","type":3,"api":"./py/ReferenceSexe.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+    {"key":"pornovore","name":"PornoVore法国","type":3,"api":"./py/PornoVore.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+    {"key":"roadsexe","name":"RoadSexe法国","type":3,"api":"./py/RoadSexe.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+    {"key":"tukif","name":"Tukif法国","type":3,"api":"./py/Tukif.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+    {"key":"mondegay","name":"MondeGay法国","type":3,"api":"./py/MondeGay.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1}
   ],
   "parses": [
     {"name": "jx","type": 0,"url": "https://jx.m3u8.tv/jx/jx.php?url="},
