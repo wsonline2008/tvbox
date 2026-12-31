@@ -107,9 +107,8 @@ class Spider(Spider):
             'vod_id': str(item['id']),
             'group_id': str(item['id']),
             'vod_name': item.get('title') or '',
-            # 封面为 AES-CBC 加密图（efzstic.cn 域名，密钥与 KISSAV jpeg 相同），
-            # APP 2.8.3 解密白名单只有 imkrq/eisees，填了会显示错误图标，先留空
-            'vod_pic': '',
+            # 封面为 AES-CBC 加密图（efzstic.cn），APP 2.8.4 起白名单已加该域名
+            'vod_pic': item.get('cover_url') or '',
             'vod_remarks': item.get('episode_text') or '',
             'vod_class': ','.join(tags) if isinstance(tags, list) else str(tags),
         }
@@ -179,7 +178,7 @@ class Spider(Spider):
             'vod_id': str(vid),
             'group_id': str(vid),
             'vod_name': detail.get('title') or '',
-            'vod_pic': '',  # 加密封面，见 _vod 注释；原地址 cover 变量保留备查
+            'vod_pic': cover,  # 加密封面，APP 2.8.4 起可解密，见 _vod 注释
             'vod_remarks': f"共{detail.get('episode_count') or len(episodes)}集",
             'vod_actor': detail.get('actors') or '',
             'vod_director': detail.get('directors') or '',
