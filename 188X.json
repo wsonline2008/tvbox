@@ -53,6 +53,8 @@
 {"key": "锦鲤短剧","name": "锦鲤短剧","type": 3,"api": "./py/锦鲤短剧.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "韩国BJ","name": "韩国BJ","type": 3,"api": "./py/韩国BJ.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
 {"key": "香蕉视频","name": "香蕉视频","type": 3,"api": "./py/香蕉视频.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
+    {"key": "celebmasta","name": "CelebMasta艳照门","type": 3,"api": "./py/CelebMasta.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
+    {"key": "aznude","name": "AZNude艳照门","type": 3,"api": "./py/AZNude.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key": "bb","name": "配置接口完全免费","type": 3,"api": "./lib/drpy2.min.js","ext": "./js/drpy.js"},
     {"key": "cc","name": "请勿相信视频中任何广告","type": 3,"api": "./lib/drpy2.min.js","ext": "./js/drpy.js"}
   ],
