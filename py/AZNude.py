@@ -23,6 +23,15 @@ class Spider(BaseSpider):
                 Spider._cache[name] = json.loads(r.text); return Spider._cache[name]
             except Exception: continue
         return default
+    def _pic(self, items):
+        # cdn2.aznude.com 对 okhttp UA 可能403(Cloudflare)，vod_pic追加@User-Agent=由APP ImgUtil解析带浏览器UA
+        out = []
+        for x in items:
+            x = dict(x)
+            if x.get("vod_pic") and "@User-Agent=" not in x["vod_pic"]:
+                x["vod_pic"] += "@User-Agent=Mozilla/5.0"
+            out.append(x)
+        return out
     def homeContent(self, filter):
         meta = self._load("categories.json", {"main": [{"id": "latest", "name": "最新"}], "filters": []})
         main = meta["main"]
@@ -35,19 +44,20 @@ class Spider(BaseSpider):
     def categoryContent(self, tid, pg, filter, extend):
         want = (extend or {}).get("cat") or tid
         items = self._load(f"cat/{want}.json", [])
-        return {"list": items, "page": 1, "pagecount": 1, "limit": len(items), "total": len(items)}
+        return {"list": self._pic(items), "page": 1, "pagecount": 1, "limit": len(items), "total": len(items)}
     def detailContent(self, ids):
         vid = str(ids[0])
         shard = self._load(f"detail/{vid[-1]}.json", {})
         v = shard.get(vid)
         if not v: return {"list": []}
         v = dict(v); v["vod_play_from"] = "AZNude艳照门"
+        if v.get("vod_pic") and "@User-Agent=" not in v["vod_pic"]: v["vod_pic"] += "@User-Agent=Mozilla/5.0"
         return {"list": [v]}
     def searchContent(self, key, quick, pg="1"):
         k = (key or "").strip().lower()
         items = self._load("search.json", [])
         hit = [i for i in items if k in i.get("vod_name", "").lower()] if k else []
-        return {"list": hit, "page": 1, "pagecount": 1, "limit": len(hit), "total": len(hit)}
+        return {"list": self._pic(hit), "page": 1, "pagecount": 1, "limit": len(hit), "total": len(hit)}
     def playerContent(self, flag, id, vipFlags):
         return {"parse": 0, "playUrl": "", "url": id,
                 "header": {"User-Agent": "Mozilla/5.0", "Referer": "https://www.aznude.com/"}}

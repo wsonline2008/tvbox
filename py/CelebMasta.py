@@ -49,6 +49,16 @@ class Spider(Spider):
                 continue
         return []
 
+    def _pic(self, items):
+        # photos.celebmasta.com 对 okhttp UA 返回403，APP Glide走OkHttp；vod_pic追加@User-Agent=由ImgUtil解析带浏览器UA
+        out = []
+        for x in items:
+            x = dict(x)
+            if x.get('vod_pic') and '@User-Agent=' not in x['vod_pic']:
+                x['vod_pic'] += '@User-Agent=Mozilla/5.0'
+            out.append(x)
+        return out
+
     def homeContent(self, filter):
         # 主分类只留最新/最佳，15分类中文名放筛选；无推荐，默认第一分类(最新)
         result = {'class': [], 'filters': {}, 'list': []}
@@ -71,7 +81,7 @@ class Spider(Spider):
         per = 60
         total = len(items)
         pagecount = max(1, (total + per - 1) // per)
-        return {'list': items[(pg - 1) * per: pg * per], 'page': pg,
+        return {'list': self._pic(items[(pg - 1) * per: pg * per]), 'page': pg,
                 'pagecount': pagecount, 'limit': per, 'total': total}
 
     def detailContent(self, ids):
@@ -83,7 +93,7 @@ class Spider(Spider):
         vod = {
             'vod_id': vod_id,
             'vod_name': info.get('vod_name', vod_id),
-            'vod_pic': info.get('vod_pic', ''),
+            'vod_pic': (info.get('vod_pic', '') + '@User-Agent=Mozilla/5.0') if info.get('vod_pic') else '',
             'vod_remarks': info.get('vod_remarks', ''),
             'vod_class': info.get('vod_class', ''),
             'vod_play_from': 'CelebMasta艳照门',
@@ -100,7 +110,7 @@ class Spider(Spider):
         per = 60
         total = len(hits)
         pagecount = max(1, (total + per - 1) // per)
-        return {'list': hits[(pg - 1) * per: pg * per], 'page': pg,
+        return {'list': self._pic(hits[(pg - 1) * per: pg * per]), 'page': pg,
                 'pagecount': pagecount, 'limit': per, 'total': total}
 
     def playerContent(self, flag, id, vipFlags):
