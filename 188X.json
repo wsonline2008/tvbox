@@ -16,7 +16,7 @@
     {"key":"yourlesbians","name":"YourLesbians女同","type":3,"api":"./py/YourLesbians.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
     {"key":"lesbify","name":"Lesbify女同","type":3,"api":"./py/Lesbify.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
     {"key":"leslez","name":"LesLez女同","type":3,"api":"https://raw.githubusercontent.com/wsonline2008/tvbox/master/py/LesLez.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
-{"key":"freehdinterracialporn","name":"FreeHDInterracialPorn跨种族","type":3,"api":"./py/FreeHDInterracialPorn.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+{"key":"freehdinterracialporn","name":"FreeHD跨种族","type":3,"api":"./py/FreeHDInterracialPorn.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
 {"key": "花都影院","name": "花都影院","type": 3,"api": "./py/花都影院.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key": "drpy_js_豆瓣","name": "搜索 | 豆瓣[js]","type": 3,"api": "./lib/drpy2.min.js","ext": "./js/drpy.js","searchable": 1,"quickSearch": 0,"changeable": 0},
 {"key": "139fm多分类","name": "139fm多分类","type": 3,"api": "./py/139fm多分类.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},

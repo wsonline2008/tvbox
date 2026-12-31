@@ -10,7 +10,7 @@ class Spider(Spider):
     # 原站分类为自动生成垃圾分类（216个多数极少条目），改用时长筛选
 
     def getName(self):
-        return 'FreeHDInterracialPorn跨种族'
+        return 'FreeHD跨种族'
 
     def init(self, extend=''):
         self.headers = {'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36'}
