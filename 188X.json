@@ -11,6 +11,7 @@
     {"key": "kissav","name": "KISSAV","type": 3,"api": "./py/KISSAV.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key": "jinman","name": "禁漫","type": 3,"api": "./py/禁漫.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key":"miguo","name":"蜜果短剧","type":3,"api":"./py/蜜果短剧.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+    {"key":"youyou","name":"呦呦","type":3,"api":"./py/呦呦.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
     {"key":"chengren","name":"成人短剧","type":3,"api":"./py/成人短剧.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
 {"key": "花都影院","name": "花都影院","type": 3,"api": "./py/花都影院.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key": "drpy_js_豆瓣","name": "搜索 | 豆瓣[js]","type": 3,"api": "./lib/drpy2.min.js","ext": "./js/drpy.js","searchable": 1,"quickSearch": 0,"changeable": 0},
