@@ -67,7 +67,14 @@
     {"key":"pornovore","name":"PornoVore法国","type":3,"api":"./py/PornoVore.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
     {"key":"roadsexe","name":"RoadSexe法国","type":3,"api":"./py/RoadSexe.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
     {"key":"tukif","name":"Tukif法国","type":3,"api":"./py/Tukif.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
-    {"key":"mondegay","name":"MondeGay法国","type":3,"api":"./py/MondeGay.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1}
+    {"key":"mondegay","name":"MondeGay法国","type":3,"api":"./py/MondeGay.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+{"key":"bumsfilme","name":"BumsFilme德国","type":3,"api":"./py/BumsFilme.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+{"key":"pornohirsch","name":"PornoHirsch德国","type":3,"api":"./py/PornoHirsch.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+{"key":"ohsexfilm","name":"OhSexFilm德国","type":3,"api":"./py/OhSexFilm.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+{"key":"bravoporno","name":"BravoPorno德国","type":3,"api":"./py/BravoPorno.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+{"key":"geiledeutsche","name":"GeileDeutsche德国","type":3,"api":"./py/GeileDeutsche.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+{"key":"geiltube","name":"GeilTube德国","type":3,"api":"./py/GeilTube.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+{"key":"eispop","name":"EisPop德国","type":3,"api":"./py/EisPop.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1}
   ],
   "parses": [
     {"name": "jx","type": 0,"url": "https://jx.m3u8.tv/jx/jx.php?url="},
