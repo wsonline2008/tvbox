@@ -56,7 +56,10 @@
     {"key": "celebmasta","name": "CelebMasta艳照门","type": 3,"api": "./py/CelebMasta.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key": "aznude","name": "AZNude艳照门","type": 3,"api": "./py/AZNude.py","searchable": 1,"changeable": 1,"quickSearch": 1,"filterable": 1},
     {"key": "bb","name": "配置接口完全免费","type": 3,"api": "./lib/drpy2.min.js","ext": "./js/drpy.js"},
-    {"key": "cc","name": "请勿相信视频中任何广告","type": 3,"api": "./lib/drpy2.min.js","ext": "./js/drpy.js"}
+    {"key": "cc","name": "请勿相信视频中任何广告","type": 3,"api": "./lib/drpy2.min.js","ext": "./js/drpy.js"},
+    {"key":"cosplayporntube","name":"CosplayPornTubeCosplay","type":3,"api":"./py/CosplayPornTube.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+    {"key":"nudecosplaygirls","name":"NudeCosplayGirlsCosplay","type":3,"api":"./py/NudeCosplayGirls.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1},
+    {"key":"pornxp","name":"PornXPCosplay","type":3,"api":"./py/PornXP.py","searchable":1,"changeable":1,"quickSearch":1,"filterable":1}
   ],
   "parses": [
     {"name": "jx","type": 0,"url": "https://jx.m3u8.tv/jx/jx.php?url="},
