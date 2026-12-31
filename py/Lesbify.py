@@ -3,29 +3,26 @@
 import sys
 sys.path.append('..')
 from base.spider import Spider
-import html as html_lib
-import re
-import urllib.parse
+import json
+import zlib
 
 
 class Spider(Spider):
-    # Lesbify https://lesbify.com 免费管站
-    # 列表 /videos/{cat}/ /new/ 首页Best，分页 /{n}/（首页 ?page=n），分类可 ?sort=popular
-    # 详情 /video/{id}/ 内嵌 hls 直链（vcdn02，.mp4后缀实为master m3u8，带key/end签名）
-    # 封面 dicdn webp 明文
-
-    CATS = [('strapon', 'Strapon'), ('seduction', 'Seduction'), ('stepmom', 'Stepmom'), ('amateur', 'Amateur'), ('threesome', 'Threesome'), ('scissoring', 'Scissoring'), ('teen', 'Teen'), ('old-and-young-18', 'Old And Young (18+)'), ('domination', 'Domination'), ('cum-in-mouth', 'Cum In Mouth'), ('public', 'Public'), ('mom', 'Mom'), ('pussy-licking', 'Pussy Licking'), ('ffm', 'FFM'), ('homemade', 'Homemade'), ('curvy', 'Curvy'), ('squirt', 'Squirt'), ('japanese', 'Japanese'), ('brutal', 'Brutal'), ('orgasm', 'Orgasm'), ('ass-licking', 'Ass Licking'), ('ebony', 'Ebony'), ('femdom', 'Femdom'), ('massage', 'Massage'), ('anal', 'Anal'), ('fingering', 'Fingering'), ('masturbation', 'Masturbation'), ('tribbing', 'Tribbing'), ('sister', 'Sister'), ('orgy', 'Orgy'), ('kissing', 'Kissing'), ('teacher', 'Teacher'), ('pissing', 'Pissing'), ('bdsm', 'BDSM'), ('vintage', 'Vintage'), ('perfect', 'Perfect'), ('compilation', 'Compilation'), ('interracial', 'Interracial'), ('pregnant', 'Pregnant'), ('milf', 'MILF'), ('big-tits', 'Big Tits'), ('voyeur', 'Voyeur'), ('lesbian', 'Lesbian'), ('black-girl', 'Black Girl'), ('gloryhole', 'Gloryhole'), ('facesitting', 'Facesitting'), ('cfnm', 'CFNM'), ('cartoon', 'Cartoon'), ('asian', 'Asian'), ('group', 'Group'), ('granny', 'Granny'), ('swinger', 'Swingers'), ('slave', 'Slave'), ('chubby', 'Chubby'), ('ass', 'Ass'), ('schoolgirl', 'Schoolgirl'), ('mature', 'Mature'), ('cosplay', 'Cosplay'), ('hd', 'HD'), ('gilf', 'GILF'), ('french', 'French'), ('69', '69'), ('housewife', 'Housewife'), ('fisting', 'Fisting'), ('big-pussy', 'Big Pussy'), ('spreading', 'Spreading'), ('party', 'Party'), ('dildo', 'Dildo'), ('spanking', 'Spanking'), ('latina', 'Latina'), ('gangbang', 'Gangbang'), ('pov', 'POV'), ('bondage', 'Bondage'), ('small-tits', 'Small Tits'), ('solo', 'Solo'), ('big-cock', 'Big Cock'), ('black-1', 'Black'), ('hairy', 'Hairy'), ('fake-taxi', 'Fake Taxi'), ('nipples', 'Nipples'), ('wife', 'Wife'), ('casting', 'Casting'), ('feet', 'Feet'), ('thong', 'Thong'), ('aged', 'Aged'), ('webcam', 'Webcam'), ('panties', 'Panties'), ('cumshot', 'Cumshot'), ('flashing', 'Flashing'), ('couple', 'Couple'), ('cuckold', 'Cuckold'), ('shower', 'Shower'), ('outdoor', 'Outdoor'), ('british', 'British'), ('cougar', 'Cougar'), ('stockings', 'Stockings'), ('wrestling', 'Wrestling'), ('double-penetration', 'Double Penetration'), ('indian', 'Indian'), ('ass-worship', 'Ass Worship'), ('yoga', 'Yoga'), ('huge-tits', 'Huge Tits'), ('handjob', 'Handjob'), ('german', 'German'), ('redhead', 'Redhead'), ('pussy', 'Pussy'), ('nude', 'Nude'), ('pantyhose', 'Pantyhose'), ('cameltoe', 'Cameltoe'), ('creampie', 'Creampie'), ('upskirt', 'Upskirt'), ('slut', 'Slut'), ('old-man', 'Old Man'), ('bbw', 'BBW'), ('wet', 'Wet'), ('czech', 'Czech'), ('sexy', 'Sexy'), ('skinny', 'Skinny'), ('hot', 'Hot'), ('natural-boobs', 'Natural Boobs'), ('lingerie', 'Lingerie'), ('ass-fuck', 'Ass Fuck'), ('bikini', 'Bikini'), ('bitch', 'Bitch'), ('doggystyle', 'Doggystyle'), ('russian', 'Russian'), ('beach', 'Beach'), ('pawg', 'PAWG'), ('ghetto', 'Ghetto'), ('babes', 'Babes'), ('thick', 'Thick'), ('nylon', 'Nylon'), ('footjob', 'Footjob'), ('fat', 'Fat'), ('blowjob', 'Blowjob'), ('deepthroat', 'Deepthroat'), ('shaved', 'Shaved Pussy'), ('ass-to-mouth', 'Ass To Mouth'), ('shorts', 'Shorts'), ('legs', 'Legs'), ('brunette', 'Brunette'), ('blonde', 'Blonde'), ('facial', 'Facial'), ('buttfucking', 'Buttfucking'), ('black-man', 'Black Man'), ('big-ass', 'Big Ass'), ('busty', 'Busty'), ('smoking', 'Smoking')]
-    SPECIAL = [('best', 'Best Videos'), ('new', 'New Videos')]
+    # Lesbify女同 数据已爬成JSON存接口仓库 py/lesbify/，标题/分类中文，不直连原站
+    CATS = [('strapon', '穿戴式'), ('seduction', '诱惑'), ('stepmom', '继母'), ('amateur', '素人'), ('threesome', '三人'), ('scissoring', '剪刀式'), ('teen', '少女'), ('old-and-young-18', '老少配18+'), ('domination', '支配'), ('cum-in-mouth', '口内射精'), ('public', '公共场所'), ('mom', '妈妈'), ('pussy-licking', '舔阴'), ('ffm', '两女一男'), ('homemade', '自制'), ('curvy', '曲线'), ('squirt', '潮吹'), ('japanese', '日本'), ('brutal', '粗暴'), ('orgasm', '高潮'), ('ass-licking', '舔肛'), ('ebony', '黑人'), ('femdom', '女性支配'), ('massage', '按摩'), ('anal', '肛交'), ('fingering', '指交'), ('masturbation', '自慰'), ('tribbing', '磨豆腐'), ('sister', '姐妹'), ('orgy', '群交'), ('kissing', '接吻'), ('teacher', '老师'), ('pissing', '尿尿'), ('bdsm', 'BDSM'), ('vintage', '复古'), ('perfect', '完美'), ('compilation', '合集'), ('interracial', '跨种族'), ('pregnant', '孕妇'), ('milf', '熟女'), ('big-tits', '大胸'), ('voyeur', '偷窥'), ('lesbian', '女同'), ('black-girl', '黑人女孩'), ('gloryhole', '荣耀洞'), ('facesitting', '坐脸'), ('cfnm', '女穿男裸'), ('cartoon', '卡通'), ('asian', '亚洲'), ('group', '群组'), ('granny', '奶奶'), ('swinger', '换妻'), ('slave', '奴隶'), ('chubby', '丰腴'), ('ass', '屁股'), ('schoolgirl', '女学生'), ('mature', '成熟'), ('cosplay', '角色扮演'), ('hd', '高清'), ('gilf', '熟奶奶'), ('french', '法国'), ('69', '69式'), ('housewife', '家庭主妇'), ('fisting', '拳交'), ('big-pussy', '大阴'), ('spreading', '张开'), ('party', '派对'), ('dildo', '假阳具'), ('spanking', '打屁股'), ('latina', '拉丁'), ('gangbang', '轮交'), ('pov', '第一视角'), ('bondage', '捆绑'), ('small-tits', '小胸'), ('solo', '单人'), ('big-cock', '大鸡巴'), ('black-1', '黑人'), ('hairy', '毛发'), ('fake-taxi', '假出租车'), ('nipples', '乳头'), ('wife', '妻子'), ('casting', '试镜'), ('feet', '脚'), ('thong', '丁字裤'), ('aged', '年长'), ('webcam', '网络摄像头'), ('panties', '内裤'), ('cumshot', '射精'), ('flashing', '露阴'), ('couple', '情侣'), ('cuckold', '绿帽'), ('shower', '淋浴'), ('outdoor', '户外'), ('british', '英国'), ('cougar', '熟女猎手'), ('stockings', '丝袜'), ('wrestling', '摔跤'), ('double-penetration', '双插'), ('indian', '印度'), ('ass-worship', '崇拜屁股'), ('yoga', '瑜伽'), ('huge-tits', '巨乳'), ('handjob', '手交'), ('german', '德国'), ('redhead', '红发'), ('pussy', '阴部'), ('nude', '裸体'), ('pantyhose', '连裤袜'), ('cameltoe', '骆驼趾'), ('creampie', '内射'), ('upskirt', '裙底'), ('slut', '荡妇'), ('old-man', '老男人'), ('bbw', '胖美人'), ('wet', '湿身'), ('czech', '捷克'), ('sexy', '性感'), ('skinny', '苗条'), ('hot', '火辣'), ('natural-boobs', '天然胸'), ('lingerie', '内衣'), ('ass-fuck', '肛交'), ('bikini', '比基尼'), ('bitch', '婊子'), ('doggystyle', '后入式'), ('russian', '俄罗斯'), ('beach', '海滩'), ('pawg', '大屁股白女'), ('ghetto', '贫民区'), ('babes', '宝贝'), ('thick', '丰厚'), ('nylon', '尼龙袜'), ('footjob', '足交'), ('fat', '胖'), ('blowjob', '口交'), ('deepthroat', '深喉'), ('shaved', '剃毛'), ('ass-to-mouth', '肛到口'), ('shorts', '短裤'), ('legs', '美腿'), ('brunette', '棕发'), ('blonde', '金发'), ('facial', '颜射'), ('buttfucking', '肛交'), ('black-man', '黑人男性'), ('big-ass', '大屁股'), ('busty', '丰满'), ('smoking', '吸烟')]
+    SPECIAL = [('new', '最新'), ('best', '最佳')]
+    BASES = [
+        'https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/',
+        'https://raw.githubusercontent.com/wsonline2008/tvbox/master/',
+        'https://down.nigx.cn/raw.githubusercontent.com/wsonline2008/tvbox/refs/heads/master/',
+    ]
+    _cache = {}
 
     def getName(self):
-        return "Lesbify"
+        return "Lesbify女同"
 
     def init(self, extend=""):
-        self.host = "https://lesbify.com"
-        self.headers = {
-            'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36',
-            'Referer': self.host + '/',
-        }
+        self.headers = {'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36'}
 
     def isVideoFormat(self, url):
         return False
@@ -33,113 +30,74 @@ class Spider(Spider):
     def manualVideoCheck(self):
         return True
 
-    def _get(self, path):
-        rsp = self.fetch(self.host + path, headers=self.headers)
-        return rsp.text
-
-    @staticmethod
-    def _dur(sec):
-        try:
-            sec = int(sec)
-        except Exception:
-            return ''
-        return '%d:%02d' % (sec // 60, sec % 60)
-
-    def _parse_list(self, text):
-        items, seen = [], set()
-        pat = re.compile(
-            r'data-gallery-id="(\d+)" data-duration="(\d+)"'
-            r'.*?<a href="/video/\d+/[^"]*" class="u-card-link" title="([^"]*)"'
-            r'.*?<source[^>]*srcset="([^"]+)"', re.S)
-        for m in pat.finditer(text):
-            vid, dur, name, pic = m.group(1), m.group(2), m.group(3), m.group(4)
-            if vid in seen:
+    def _load(self, path):
+        if path in self._cache:
+            return self._cache[path]
+        for base in self.BASES:
+            try:
+                rsp = self.fetch(base + path, headers=self.headers)
+                data = json.loads(rsp.text)
+                self._cache[path] = data
+                return data
+            except Exception:
                 continue
-            seen.add(vid)
-            items.append({
-                'vod_id': vid,
-                'vod_name': html_lib.unescape(name).strip(),
-                'vod_pic': html_lib.unescape(pic),
-                'vod_remarks': self._dur(dur),
-                'group_id': vid,
-            })
-        return items
+        return []
 
     def homeContent(self, filter):
         result = {'class': [], 'filters': {}, 'list': []}
-        for tid, name in self.SPECIAL + self.CATS:
+        for tid, name in self.SPECIAL:
             result['class'].append({'type_id': tid, 'type_name': name})
-        sort_filter = [{'key': 'sort', 'name': '排序', 'value': [
-            {'n': '默认', 'v': ''}, {'n': 'Popular', 'v': 'popular'}]}]
-        for tid, _ in self.CATS:
-            result['filters'][tid] = sort_filter
-        try:
-            result['list'] = self.homeVideoContent()['list']
-        except Exception as e:
-            self.log(f"Lesbify首页获取出错: {e}")
+        cat_filter = [{'key': 'cat', 'name': '分类', 'value':
+            [{'n': '全部', 'v': ''}] + [{'n': n, 'v': slug} for slug, n in self.CATS]}]
+        for tid, _ in self.SPECIAL:
+            result['filters'][tid] = cat_filter
         return result
 
     def homeVideoContent(self):
-        return {'list': self._parse_list(self._get('/'))}
+        return {'list': []}
 
     def categoryContent(self, tid, pg, filter, extend):
         pg = int(pg)
         extend = extend or {}
-        tid = str(tid)
-        if tid == 'best':
-            path = '/' if pg == 1 else f'/?page={pg}'
-        elif tid == 'new':
-            path = '/new/' if pg == 1 else f'/new/{pg}/'
-        else:
-            path = f'/videos/{tid}/' if pg == 1 else f'/videos/{tid}/{pg}/'
-            if extend.get('sort') == 'popular':
-                path += '?sort=popular'
-        text = self._get(path)
-        items = self._parse_list(text)
-        has_next = 'rel="next"' in text
-        return {'list': items, 'page': pg,
-                'pagecount': pg + 1 if has_next else pg,
-                'limit': len(items), 'total': 99999}
+        slug = extend.get('cat') or str(tid)
+        items = self._load(f'py/lesbify/{slug}.json')
+        per = 60
+        total = len(items)
+        pagecount = max(1, (total + per - 1) // per)
+        return {'list': items[(pg - 1) * per: pg * per], 'page': pg,
+                'pagecount': pagecount, 'limit': per, 'total': total}
 
     def detailContent(self, ids):
-        vod_id = str(ids[0]).split('/')[0]
-        text = self._get(f'/video/{vod_id}/')
-        plain = html_lib.unescape(text)
-        title_m = re.search(r'property="og:title" content="([^"]+)"', text)
-        if not title_m:
-            title_m = re.search(r'<title>(.*?)</title>', text, re.S)
-        name = html_lib.unescape(title_m.group(1)).replace(' - Lesbify.com', '').strip() if title_m else vod_id
-        pic_m = re.search(r'property="og:image" content="([^"]+)"', text)
-        dur_m = re.search(r'"duration":\[0,(\d+)\]', plain)
-        url_m = re.search(r'"hls":\[0,"([^"]+)"\]', plain)
-        play_url = url_m.group(1) if url_m else ''
+        vod_id = str(ids[0])
+        head = vod_id.split('/')[0]
+        shard = int(head) % 20 if head.isdigit() else zlib.crc32(vod_id.encode()) % 20
+        data = self._load(f'py/lesbify/detail/{shard}.json')
+        info = data.get(vod_id, {}) if isinstance(data, dict) else {}
         vod = {
             'vod_id': vod_id,
-            'vod_name': name,
-            'vod_pic': html_lib.unescape(pic_m.group(1)) if pic_m else '',
-            'vod_remarks': self._dur(dur_m.group(1)) if dur_m else '',
-            'group_id': vod_id,
-            'vod_play_from': 'Lesbify',
-            'vod_play_url': '播放$' + play_url if play_url else '',
+            'vod_name': info.get('vod_name', vod_id),
+            'vod_pic': info.get('vod_pic', ''),
+            'vod_remarks': info.get('vod_remarks', ''),
+            'vod_play_from': 'Lesbify女同',
+            'vod_play_url': info.get('vod_play_url', ''),
         }
         return {'list': [vod]}
 
     def searchContent(self, key, quick, pg='1'):
         pg = int(pg)
-        slug = re.sub(r'[^a-z0-9]+', '-', str(key).lower()).strip('-')
-        if not slug:
-            return {'list': [], 'page': pg, 'pagecount': pg, 'limit': 0, 'total': 0}
-        path = f'/search/{slug}/' if pg == 1 else f'/search/{slug}/{pg}/'
-        text = self._get(path)
-        if 'there are no results' in text:
-            return {'list': [], 'page': pg, 'pagecount': pg, 'limit': 0, 'total': 0}
-        items = self._parse_list(text)
-        has_next = 'rel="next"' in text
-        return {'list': items, 'page': pg,
-                'pagecount': pg + 1 if has_next else pg,
-                'limit': len(items), 'total': 99999}
+        items = self._load('py/lesbify/search.json')
+        kw = str(key).lower()
+        hits = [x for x in items if kw in x.get('vod_name', '').lower()]
+        per = 60
+        total = len(hits)
+        pagecount = max(1, (total + per - 1) // per)
+        return {'list': hits[(pg - 1) * per: pg * per], 'page': pg,
+                'pagecount': pagecount, 'limit': per, 'total': total}
 
     def playerContent(self, flag, id, vipFlags):
-        return {'parse': 0, 'playUrl': '', 'url': id,
-                'header': {'User-Agent': self.headers['User-Agent'],
-                           'Referer': self.host + '/'}}
+        url, _, cookie = str(id).partition('|')
+        header = {'User-Agent': self.headers['User-Agent'],
+                  'Referer': 'https://lesbify.com/'}
+        if cookie:
+            header['Cookie'] = cookie
+        return {'parse': 0, 'playUrl': '', 'url': url, 'header': header}

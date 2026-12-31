@@ -3,92 +3,26 @@
 import sys
 sys.path.append('..')
 from base.spider import Spider
-import html as html_lib
-import re
-import urllib.parse
+import json
+import zlib
 
 
 class Spider(Spider):
-    # YourLesbians https://yourlesbians.com （KVS）
-    # 免费全长 mp4（480p/720p），但 get_file 链接必须带详情页下发的
-    # kt_acctoken/PHPSESSID Cookie（与客户端 IP 绑定），无 Cookie 返回 403。
-    # 因此详情把 Cookie 拼在播放 id 后（url|cookie），playerContent 拆出放 header。
-    # 列表封面为明文 jpg；列表 data-preview 是预览 mp4，不用。
-
-    CATEGORIES = [
-        ('sensual-lesbian-porn', 'Sensual Lesbian'),
-        ('lesbian-scissoring-porn', 'Lesbian Scissoring'),
-        ('hairy-lesbian-porn', 'Hairy Lesbian'),
-        ('lesbian-sex-in-60-seconds-porn', 'Lesbian Sex In 60 Seconds'),
-        ('petite-lesbian-porn', 'Petite Lesbian'),
-        ('lesbian-masturbation-porn', 'Lesbian Masturbation'),
-        ('lesbian-stepmom-porn', 'Lesbian Stepmom'),
-        ('lesbian-milf-porn', 'Lesbian MILF'),
-        ('lesbian-pov-porn', 'Lesbian POV'),
-        ('ebony-lesbian-porn', 'Ebony Lesbian'),
-        ('lesbian-fingering-porn', 'Lesbian Fingering'),
-        ('lesbian-massage-porn', 'Lesbian Massage'),
-        ('solo-female-masturbation-porn', 'Solo Female Masturbation'),
-        ('lesbian-dildo-porn', 'Lesbian Dildo'),
-        ('lesbian-pussy-licking-porn', 'Lesbian Pussy Licking'),
-        ('mature-lesbian-porn', 'Mature Lesbian'),
-        ('big-booty-lesbians', 'Big Booty Lesbian'),
-        ('big-tits-lesbian-porn', 'Big Tits Lesbian'),
-        ('lesbian-teen-porn', 'Lesbian Teen'),
-        ('latina-lesbian-porn', 'Latina Lesbian'),
-        ('chinese-lesbian-porn', 'Chinese Lesbian'),
-        ('interracial-lesbian-porn', 'Interracial Lesbian'),
-        ('lesbians-kissing-porn', 'Lesbians Kissing'),
-        ('lesbian-threesome-porn', 'Lesbian Threesome'),
-        ('lesbian-anal-porn', 'Lesbian Anal'),
-        ('vintage-lesbian-porn', 'Vintage Lesbian'),
-        ('lesbian-babysitter-porn', 'Lesbian Babysitter'),
-        ('anal-fingering-porn', 'Anal Fingering'),
-        ('submissive-lesbian-porn', 'Submissive Lesbian'),
-        ('lesbian-fisting-porn', 'Lesbian Fisting'),
-        ('black-lesbian-porn', 'Black Lesbian'),
-        ('kinky-lesbian-porn', 'Kinky Lesbian'),
-        ('lesbian-foot-worship', 'Lesbian Foot Worship'),
-        ('old-and-young-lesbian-porn', 'Old And Young Lesbian'),
-        ('amateur-lesbian-porn', 'Amateur Lesbian'),
-        ('lesbian-cosplay-porn', 'Lesbian Cosplay'),
-        ('homemade-lesbian-porn', 'Homemade Lesbian'),
-        ('lesbian-orgy-porn', 'Lesbian Orgy'),
-        ('hardcore-lesbian-porn', 'Hardcore Lesbian'),
-        ('lesbian-onlyfans-porn', 'Lesbian OnlyFans'),
-        ('lesbian-spanking-porn', 'Lesbian Spanking'),
-        ('lezdom-porn', 'Lezdom'),
-        ('lesbian-strapon-porn', 'Lesbian Strapon'),
-        ('lesbian-squirt-porn', 'Lesbian Squirt'),
-        ('lesbian-bdsm-porn', 'Lesbian BDSM'),
-        ('bbw-lesbian-porn', 'BBW Lesbian'),
-        ('young-lesbian-porn', 'Young Lesbian'),
-        ('asian-lesbian-porn', 'Asian Lesbian'),
-        ('lesbian-foursome-porn', 'Lesbian Foursome'),
-        ('lesbian-furry-porn', 'Lesbian Furry'),
-        ('lesbian-slave-porn', 'Lesbian Slave'),
-        ('first-time-lesbian-porn', 'First Time Lesbian'),
-        ('lesbian-wrestling-porn', 'Lesbian Wrestling'),
-        ('public-lesbian-porn', 'Public Lesbian'),
-        ('lesbian-breastfeeding-porn', 'Lesbian Breastfeeding'),
-        ('lesbian-hentai-porn', 'Lesbian Hentai'),
-        ('solo-female-seduction-porn', 'Solo Female Seduction'),
+    # YourLesbians女同 数据已爬成JSON存接口仓库 py/yourlesbians/，标题/分类中文，不直连原站
+    CATS = [('sensual-lesbian-porn', '感性'), ('lesbian-scissoring-porn', '剪刀式'), ('hairy-lesbian-porn', '毛发'), ('lesbian-sex-in-60-seconds-porn', '60秒速战'), ('petite-lesbian-porn', '娇小'), ('lesbian-masturbation-porn', '自慰'), ('lesbian-stepmom-porn', '继母'), ('lesbian-milf-porn', '熟女'), ('lesbian-pov-porn', '第一视角'), ('ebony-lesbian-porn', '黑人'), ('lesbian-fingering-porn', '指交'), ('lesbian-massage-porn', '按摩'), ('solo-female-masturbation-porn', '单人自慰'), ('lesbian-dildo-porn', '假阳具'), ('lesbian-pussy-licking-porn', '舔阴'), ('mature-lesbian-porn', '成熟'), ('big-booty-lesbians', '大屁股'), ('big-tits-lesbian-porn', '大胸'), ('lesbian-teen-porn', '少女'), ('latina-lesbian-porn', '拉丁'), ('chinese-lesbian-porn', '中国'), ('interracial-lesbian-porn', '跨种族'), ('lesbians-kissing-porn', '接吻'), ('lesbian-threesome-porn', '三人'), ('lesbian-anal-porn', '肛交'), ('vintage-lesbian-porn', '复古'), ('lesbian-babysitter-porn', '保姆'), ('anal-fingering-porn', '肛门指交'), ('submissive-lesbian-porn', '顺从'), ('lesbian-fisting-porn', '拳交'), ('black-lesbian-porn', '黑人'), ('kinky-lesbian-porn', '怪癖'), ('lesbian-foot-worship', '恋足'), ('old-and-young-lesbian-porn', '老少配'), ('amateur-lesbian-porn', '素人'), ('lesbian-cosplay-porn', '角色扮演'), ('homemade-lesbian-porn', '自制'), ('lesbian-orgy-porn', '群交'), ('hardcore-lesbian-porn', '重口味'), ('lesbian-onlyfans-porn', 'OnlyFans'), ('lesbian-spanking-porn', '打屁股'), ('lezdom-porn', '女同支配'), ('lesbian-strapon-porn', '穿戴式'), ('lesbian-squirt-porn', '潮吹'), ('lesbian-bdsm-porn', 'BDSM'), ('bbw-lesbian-porn', '胖美人'), ('young-lesbian-porn', '年轻'), ('asian-lesbian-porn', '亚洲'), ('lesbian-foursome-porn', '四人'), ('lesbian-furry-porn', '兽人'), ('lesbian-slave-porn', '奴隶'), ('first-time-lesbian-porn', '初次'), ('lesbian-wrestling-porn', '摔跤'), ('public-lesbian-porn', '公共场所'), ('lesbian-breastfeeding-porn', '哺乳'), ('lesbian-hentai-porn', '动漫'), ('solo-female-seduction-porn', '单人诱惑')]
+    SPECIAL = [('latest', '最新'), ('top-rated', '最高评分'), ('most-popular', '最受欢迎')]
+    BASES = [
+        'https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/',
+        'https://raw.githubusercontent.com/wsonline2008/tvbox/master/',
+        'https://down.nigx.cn/raw.githubusercontent.com/wsonline2008/tvbox/refs/heads/master/',
     ]
-    # type_id -> 路径
-    TOP = [('latest', 'Latest', '/lesbian-videos/'),
-           ('top-rated', 'Top Rated', '/top-rated/'),
-           ('most-popular', 'Most Popular', '/most-popular/')]
+    _cache = {}
 
     def getName(self):
-        return "YourLesbians"
+        return "YourLesbians女同"
 
     def init(self, extend=""):
-        self.host = "https://yourlesbians.com"
-        self.headers = {
-            'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36',
-            'Referer': self.host + '/',
-        }
-        self.cookie = ''
+        self.headers = {'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36'}
 
     def isVideoFormat(self, url):
         return False
@@ -96,145 +30,74 @@ class Spider(Spider):
     def manualVideoCheck(self):
         return True
 
-    def _get(self, path, extra_headers=None):
-        headers = dict(self.headers)
-        if extra_headers:
-            headers.update(extra_headers)
-        rsp = self.fetch(self.host + path, headers=headers)
-        # 捕获下发的 Cookie（kt_acctoken 与 IP 绑定，播放必需）
-        try:
-            jar = getattr(rsp, 'cookies', None)
-            if jar:
-                pairs = []
-                try:
-                    pairs = [f'{k}={v}' for k, v in jar.get_dict().items()]
-                except Exception:
-                    pairs = [f'{c.name}={c.value}' for c in jar]
-                if pairs:
-                    self.cookie = '; '.join(pairs)
-            if not self.cookie:
-                sc = rsp.headers.get('Set-Cookie', '') if getattr(rsp, 'headers', None) else ''
-                pairs = re.findall(r'(kt_acctoken|PHPSESSID)=([^;,\s]+)', sc or '')
-                if pairs:
-                    self.cookie = '; '.join(f'{k}={v}' for k, v in pairs)
-        except Exception:
-            pass
-        return rsp.text
-
-    def _parse_list(self, text):
-        items, seen = [], set()
-        pat = re.compile(
-            r'href="https://yourlesbians\.com/video/([a-z0-9\-]+)/"\s+title="([^"]*)"'
-            r'.*?<img[^>]*data-original="([^"]+)"'
-            r'(?:.*?<div class="time">([^<]*)</div>)?', re.S)
-        for m in pat.finditer(text):
-            slug, name, pic, dur = m.group(1), m.group(2), m.group(3), (m.group(4) or '').strip()
-            if slug in seen:
+    def _load(self, path):
+        if path in self._cache:
+            return self._cache[path]
+        for base in self.BASES:
+            try:
+                rsp = self.fetch(base + path, headers=self.headers)
+                data = json.loads(rsp.text)
+                self._cache[path] = data
+                return data
+            except Exception:
                 continue
-            seen.add(slug)
-            items.append({
-                'vod_id': slug,
-                'vod_name': html_lib.unescape(name).strip(),
-                'vod_pic': pic,
-                'vod_remarks': dur,
-                'group_id': slug,
-            })
-        return items
-
-    def _pagecount(self, text, pg, items):
-        # 只看分页块，避免相关推荐等其他 block 的 from: 干扰
-        m = re.search(r'_pagination">(.*?)</div>', text, re.S)
-        scope = m.group(1) if m else text
-        pages = [int(p) for p in re.findall(
-            r'data-parameters="[^"]*from(?:_videos\+from_albums)?:(\d+)', scope)]
-        if pages:
-            return max(max(pages), pg)
-        return pg + 1 if len(items) >= 20 else pg
+        return []
 
     def homeContent(self, filter):
         result = {'class': [], 'filters': {}, 'list': []}
-        for tid, name, _ in self.TOP:
+        for tid, name in self.SPECIAL:
             result['class'].append({'type_id': tid, 'type_name': name})
-        for slug, name in self.CATEGORIES:
-            result['class'].append({'type_id': 'cat:' + slug, 'type_name': name})
-        try:
-            result['list'] = self.homeVideoContent()['list']
-        except Exception as e:
-            self.log(f"YourLesbians首页获取出错: {e}")
+        cat_filter = [{'key': 'cat', 'name': '分类', 'value':
+            [{'n': '全部', 'v': ''}] + [{'n': n, 'v': slug} for slug, n in self.CATS]}]
+        for tid, _ in self.SPECIAL:
+            result['filters'][tid] = cat_filter
         return result
 
     def homeVideoContent(self):
-        return {'list': self._parse_list(self._get('/lesbian-videos/'))}
+        return {'list': []}
 
     def categoryContent(self, tid, pg, filter, extend):
         pg = int(pg)
-        tid = str(tid)
-        top = dict((t, p) for t, _, p in self.TOP)
-        if tid in top:
-            path = top[tid]
-        elif tid.startswith('cat:'):
-            path = '/categories/' + tid[4:] + '/'
-        else:
-            path = '/lesbian-videos/'
-        if pg > 1:
-            path += f'{pg}/'
-        text = self._get(path)
-        items = self._parse_list(text)
-        return {'list': items, 'page': pg,
-                'pagecount': self._pagecount(text, pg, items),
-                'limit': len(items), 'total': 99999}
+        extend = extend or {}
+        slug = extend.get('cat') or str(tid)
+        items = self._load(f'py/yourlesbians/{slug}.json')
+        per = 60
+        total = len(items)
+        pagecount = max(1, (total + per - 1) // per)
+        return {'list': items[(pg - 1) * per: pg * per], 'page': pg,
+                'pagecount': pagecount, 'limit': per, 'total': total}
 
     def detailContent(self, ids):
-        slug = str(ids[0])
-        text = self._get(f'/video/{slug}/')
-        title_m = re.search(r'property="og:title" content="([^"]+)"', text)
-        if not title_m:
-            title_m = re.search(r'<title>(.*?)</title>', text, re.S)
-        name = html_lib.unescape(title_m.group(1)).strip() if title_m else slug
-        pic_m = re.search(r'property="og:image" content="([^"]+)"', text)
-        # flashvars: video_url(480p) / video_alt_url(720p)，带 v-acctoken
-        plays = []
-        alt = re.search(r"video_alt_url:\s*'([^']+)'.*?video_alt_url_text:\s*'([^']*)'", text, re.S)
-        main = re.search(r"video_url:\s*'([^']+)'.*?video_url_text:\s*'([^']*)'", text, re.S)
-        for m in (alt, main):
-            if m:
-                label = m.group(2).strip() or '播放'
-                url = m.group(1)
-                if self.cookie:
-                    url = url + '|' + self.cookie
-                plays.append(f'{label}${url}')
+        vod_id = str(ids[0])
+        head = vod_id.split('/')[0]
+        shard = int(head) % 20 if head.isdigit() else zlib.crc32(vod_id.encode()) % 20
+        data = self._load(f'py/yourlesbians/detail/{shard}.json')
+        info = data.get(vod_id, {}) if isinstance(data, dict) else {}
         vod = {
-            'vod_id': slug,
-            'vod_name': name,
-            'vod_pic': pic_m.group(1) if pic_m else '',
-            'vod_remarks': '',
-            'group_id': slug,
-            'vod_play_from': 'YourLesbians',
-            'vod_play_url': '#'.join(plays),
+            'vod_id': vod_id,
+            'vod_name': info.get('vod_name', vod_id),
+            'vod_pic': info.get('vod_pic', ''),
+            'vod_remarks': info.get('vod_remarks', ''),
+            'vod_play_from': 'YourLesbians女同',
+            'vod_play_url': info.get('vod_play_url', ''),
         }
         return {'list': [vod]}
 
     def searchContent(self, key, quick, pg='1'):
         pg = int(pg)
-        q = urllib.parse.quote_plus(key)
-        if pg <= 1:
-            text = self._get(f'/search/{q}/')
-        else:
-            # 搜索分页走 KVS async block
-            path = (f'/search/{q}/?mode=async&function=get_block'
-                    f'&block_id=list_videos_videos_list_search_result'
-                    f'&q={q}&sort_by=video_viewed&from_videos={pg}&from_albums={pg}')
-            text = self._get(path, {'X-Requested-With': 'XMLHttpRequest'})
-        items = self._parse_list(text)
-        return {'list': items, 'page': pg,
-                'pagecount': self._pagecount(text, pg, items),
-                'limit': len(items), 'total': 99999}
+        items = self._load('py/yourlesbians/search.json')
+        kw = str(key).lower()
+        hits = [x for x in items if kw in x.get('vod_name', '').lower()]
+        per = 60
+        total = len(hits)
+        pagecount = max(1, (total + per - 1) // per)
+        return {'list': hits[(pg - 1) * per: pg * per], 'page': pg,
+                'pagecount': pagecount, 'limit': per, 'total': total}
 
     def playerContent(self, flag, id, vipFlags):
         url, _, cookie = str(id).partition('|')
         header = {'User-Agent': self.headers['User-Agent'],
-                  'Referer': self.host + '/'}
-        cookie = cookie or getattr(self, 'cookie', '')
+                  'Referer': 'https://yourlesbians.com/'}
         if cookie:
             header['Cookie'] = cookie
         return {'parse': 0, 'playUrl': '', 'url': url, 'header': header}
