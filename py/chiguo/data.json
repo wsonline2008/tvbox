@@ -1,0 +1,713 @@
+{
+ "categories": [
+  {
+   "id": "list",
+   "name": "短剧合集",
+   "count": 20
+  },
+  {
+   "id": "rank",
+   "name": "热门榜单",
+   "count": 20
+  }
+ ],
+ "items": [
+  {
+   "vod_id": "wodeainu",
+   "vod_name": "我的AI女友",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/wodeainu.jpg",
+   "vod_remarks": "共12集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list",
+    "rank"
+   ],
+   "eps_total": 12,
+   "detail_url": "https://chiguoduanju.com/detail/wodeainu",
+   "playlet_id": "11192",
+   "vod_play_url": "第1集$11192|21598",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "cgdjavpaishe",
+   "vod_name": "拍摄指南",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/cgdjavpaishe.jpg",
+   "vod_remarks": "共2集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list",
+    "rank"
+   ],
+   "eps_total": 2,
+   "detail_url": "https://chiguoduanju.com/detail/cgdjavpaishe",
+   "playlet_id": "12015",
+   "vod_play_url": "第1集$12015|24968",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "hddjJYA",
+   "vod_name": "女友帮我操闺蜜",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/hddjJYA.jpg",
+   "vod_remarks": "共15集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list",
+    "rank"
+   ],
+   "eps_total": 15,
+   "detail_url": "https://chiguoduanju.com/detail/hddjJYA",
+   "playlet_id": "11493",
+   "vod_play_url": "第1集$11493|24235",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "xinglanshiting",
+   "vod_name": "时停手表",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/xinglanshiting.jpg",
+   "vod_remarks": "共10集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list"
+   ],
+   "eps_total": 10,
+   "detail_url": "https://chiguoduanju.com/detail/xinglanshiting",
+   "playlet_id": "12802",
+   "vod_play_url": "第1集$12802|27830#第2集$12802|27831#第3集$12802|27832#第4集$12802|28189#第5集$12802|28490#第6集$12802|29174#第7集$12802|29385",
+   "free_eps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "vod_id": "cgdjxlw",
+   "vod_name": "寄宿妈妈闺蜜家",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/cgdjxlw.jpg",
+   "vod_remarks": "共4集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list",
+    "rank"
+   ],
+   "eps_total": 4,
+   "detail_url": "https://chiguoduanju.com/detail/cgdjxlw",
+   "playlet_id": "11952",
+   "vod_play_url": "第1集$11952|24810",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "moribaozupo",
+   "vod_name": "末日包租婆系统，我的S级房客们",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/moribaozupo.jpg",
+   "vod_remarks": "共72集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list",
+    "rank"
+   ],
+   "eps_total": 72,
+   "detail_url": "https://chiguoduanju.com/detail/moribaozupo",
+   "playlet_id": "11193",
+   "vod_play_url": "第1集$11193|21610",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "feichaizayi",
+   "vod_name": "废柴杂役",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/feichaizayi.jpg",
+   "vod_remarks": "共15集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list",
+    "rank"
+   ],
+   "eps_total": 15,
+   "detail_url": "https://chiguoduanju.com/detail/feichaizayi",
+   "playlet_id": "12211",
+   "vod_play_url": "第1集$12211|25884#第2集$12211|25885#第3集$12211|25886#第4集$12211|25887#第5集$12211|25888#第6集$12211|25889#第7集$12211|25890#第8集$12211|25891#第9集$12211|25892#第10集$12211|25898#第11集$12211|25893#第12集$12211|25894#第13集$12211|25895#第14集$12211|25896#第15集$12211|25897#第16集$12211|26621#第17集$12211|27485#第18集$12211|27486#第19集$12211|27487",
+   "free_eps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "vod_id": "qiongmingshennulu",
+   "vod_name": "琼明神女录",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/qiongmingshennulu.jpg",
+   "vod_remarks": "共2集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list"
+   ],
+   "eps_total": 2,
+   "detail_url": "https://chiguoduanju.com/detail/qiongmingshennulu",
+   "playlet_id": "12195",
+   "vod_play_url": "第1集$12195|25747#第2集$12195|25748",
+   "free_eps": [
+    1,
+    2
+   ]
+  },
+  {
+   "vod_id": "cgdjLvT",
+   "vod_name": "京圈御姐强推小娇夫",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/cgdjLvT.jpg",
+   "vod_remarks": "共5集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list",
+    "rank"
+   ],
+   "eps_total": 5,
+   "detail_url": "https://chiguoduanju.com/detail/cgdjLvT",
+   "playlet_id": "11757",
+   "vod_play_url": "第1集$11757|24568",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "huangdaomeirenjie",
+   "vod_name": "荒岛美人劫",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/huangdaomeirenjie.jpg",
+   "vod_remarks": "共10集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list",
+    "rank"
+   ],
+   "eps_total": 10,
+   "detail_url": "https://chiguoduanju.com/detail/huangdaomeirenjie",
+   "playlet_id": "11028",
+   "vod_play_url": "第1集$11028|21177",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "cgdjzhenkongxiaojie",
+   "vod_name": "真空小姐的饥渴日记",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/cgdjzhenkongxiaojie.jpg",
+   "vod_remarks": "共2集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list",
+    "rank"
+   ],
+   "eps_total": 2,
+   "detail_url": "https://chiguoduanju.com/detail/cgdjzhenkongxiaojie",
+   "playlet_id": "12014",
+   "vod_play_url": "第1集$12014|24966",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "hddjZTi",
+   "vod_name": "爸爸不在家",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/hddjZTi.jpg",
+   "vod_remarks": "共8集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list"
+   ],
+   "eps_total": 8,
+   "detail_url": "https://chiguoduanju.com/detail/hddjZTi",
+   "playlet_id": "11492",
+   "vod_play_url": "第1集$11492|24233",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "acdjbeitongxueqiangjiande",
+   "vod_name": "被同学强奸的巨乳妈妈（（全4集）",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/acdjbeitongxueqiangjiande.jpg",
+   "vod_remarks": "共4集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list"
+   ],
+   "eps_total": 4,
+   "detail_url": "https://chiguoduanju.com/detail/acdjbeitongxueqiangjiande",
+   "playlet_id": "12384",
+   "vod_play_url": "第1集$12384|26538#第2集$12384|26539#第3集$12384|26540#第4集$12384|26541",
+   "free_eps": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "vod_id": "dididaicao",
+   "vod_name": "滴滴代操",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/dididaicao.jpg",
+   "vod_remarks": "共10集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list"
+   ],
+   "eps_total": 10,
+   "detail_url": "https://chiguoduanju.com/detail/dididaicao",
+   "playlet_id": "11110",
+   "vod_play_url": "第1集$11110|21420",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "acdjmamapeierzigao",
+   "vod_name": "妈妈陪儿子高考（全5集）",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/acdjmamapeierzigao.jpg",
+   "vod_remarks": "共5集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list"
+   ],
+   "eps_total": 5,
+   "detail_url": "https://chiguoduanju.com/detail/acdjmamapeierzigao",
+   "playlet_id": "12383",
+   "vod_play_url": "第1集$12383|26533#第2集$12383|26534#第3集$12383|26535#第4集$12383|26536#第5集$12383|26537#第6集$12383|29438",
+   "free_eps": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "vod_id": "cgdjNFP",
+   "vod_name": "淫魔帝尊",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/cgdjNFP.jpg",
+   "vod_remarks": "共4集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list",
+    "rank"
+   ],
+   "eps_total": 4,
+   "detail_url": "https://chiguoduanju.com/detail/cgdjNFP",
+   "playlet_id": "11823",
+   "vod_play_url": "第1集$11823|24679",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "zhongshengzhizhengfu",
+   "vod_name": "重生之征服郭伯母",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/zhongshengzhizhengfu.jpg",
+   "vod_remarks": "共10集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list",
+    "rank"
+   ],
+   "eps_total": 10,
+   "detail_url": "https://chiguoduanju.com/detail/zhongshengzhizhengfu",
+   "playlet_id": "11056",
+   "vod_play_url": "第1集$11056|21276#第2集$11056|21277",
+   "free_eps": [
+    1,
+    2
+   ]
+  },
+  {
+   "vod_id": "cgdjjingshenxiaomei",
+   "vod_name": "精神小妹：母女同床",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/cgdjjingshenxiaomei.jpg",
+   "vod_remarks": "共4集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list"
+   ],
+   "eps_total": 4,
+   "detail_url": "https://chiguoduanju.com/detail/cgdjjingshenxiaomei",
+   "playlet_id": "12190",
+   "vod_play_url": "第1集$12190|25736",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "chengweinanyouxiong",
+   "vod_name": "成为男友兄弟的母畜",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/chengweinanyouxiong.jpg",
+   "vod_remarks": "共7集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list"
+   ],
+   "eps_total": 7,
+   "detail_url": "https://chiguoduanju.com/detail/chengweinanyouxiong",
+   "playlet_id": "11026",
+   "vod_play_url": "第1集$11026|21157",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "nuzongcaidemi",
+   "vod_name": "女总裁的秘密开关",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/nuzongcaidemi.jpg",
+   "vod_remarks": "共5集·第1集免费",
+   "vod_class": "短剧合集",
+   "cat_ids": [
+    "list",
+    "rank"
+   ],
+   "eps_total": 5,
+   "detail_url": "https://chiguoduanju.com/detail/nuzongcaidemi",
+   "playlet_id": "10927",
+   "vod_play_url": "第1集$10927|20977",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "wochengliaofanpai",
+   "vod_name": "我成了反派县令，还要强娶敌国女帝",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/wochengliaofanpai.jpg",
+   "vod_remarks": "共75集·第1集免费",
+   "vod_class": "热门榜单",
+   "cat_ids": [
+    "rank"
+   ],
+   "eps_total": 75,
+   "detail_url": "https://chiguoduanju.com/detail/wochengliaofanpai",
+   "playlet_id": "10211",
+   "vod_play_url": "第1集$10211|17715#第21集$10211|17735#第22集$10211|17736#第23集$10211|17737#第24集$10211|17738#第25集$10211|17739#第26集$10211|17740#第27集$10211|17741#第28集$10211|17742#第29集$10211|17743#第30集$10211|17744#第31集$10211|17745#第32集$10211|17746#第33集$10211|17747#第34集$10211|17748#第35集$10211|17749#第36集$10211|17750#第37集$10211|17751#第38集$10211|17752#第39集$10211|17753#第40集$10211|17754#第41集$10211|17755#第42集$10211|17756#第43集$10211|17757#第44集$10211|17758#第45集$10211|17759#第46集$10211|17760#第47集$10211|17761#第48集$10211|17762#第49集$10211|17763#第50集$10211|17764#第51集$10211|17765#第52集$10211|17766#第53集$10211|17767#第54集$10211|17768#第55集$10211|17769#第56集$10211|17770#第57集$10211|17771#第58集$10211|17772#第59集$10211|17773#第60集$10211|17774#第61集$10211|17775#第62集$10211|17776#第63集$10211|17777#第64集$10211|17778#第65集$10211|17779#第66集$10211|17780#第67集$10211|17781#第68集$10211|17782#第69集$10211|17783#第70集$10211|17784#第71集$10211|17785#第72集$10211|17786#第73集$10211|17787#第74集$10211|17788#第75集$10211|17789",
+   "free_eps": [
+    1,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75
+   ]
+  },
+  {
+   "vod_id": "dadifengmo",
+   "vod_name": "大帝封魔",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/dadifengmo.jpg",
+   "vod_remarks": "共81集·第1集免费",
+   "vod_class": "热门榜单",
+   "cat_ids": [
+    "rank"
+   ],
+   "eps_total": 81,
+   "detail_url": "https://chiguoduanju.com/detail/dadifengmo",
+   "playlet_id": "11458",
+   "vod_play_url": "第1集$11458|24078#第21集$11458|24098#第22集$11458|24099#第23集$11458|24100#第24集$11458|24101#第25集$11458|24102#第26集$11458|24103#第27集$11458|24104#第28集$11458|24105#第29集$11458|24106#第30集$11458|24107#第31集$11458|24108#第32集$11458|24109#第33集$11458|24110#第34集$11458|24111#第35集$11458|24112#第36集$11458|24113#第37集$11458|24114#第38集$11458|24115#第39集$11458|24116#第40集$11458|24117#第41集$11458|24118#第42集$11458|24119#第43集$11458|24120#第44集$11458|24121#第45集$11458|24122#第46集$11458|24123#第47集$11458|24124#第48集$11458|24125#第49集$11458|24126#第50集$11458|24127#第51集$11458|24128#第52集$11458|24129#第53集$11458|24130#第54集$11458|24131#第55集$11458|24132#第56集$11458|24133#第57集$11458|24134#第58集$11458|24135#第59集$11458|24136#第60集$11458|24137#第61集$11458|24138#第62集$11458|24139#第63集$11458|24140#第64集$11458|24141#第65集$11458|24142#第66集$11458|24143#第67集$11458|24144#第68集$11458|24145#第69集$11458|24146#第70集$11458|24147#第71集$11458|24148#第72集$11458|24149#第73集$11458|24150#第74集$11458|24151#第75集$11458|24152#第76集$11458|24153#第77集$11458|24154#第78集$11458|24155#第79集$11458|24156#第80集$11458|24157#第81集$11458|24158",
+   "free_eps": [
+    1,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81
+   ]
+  },
+  {
+   "vod_id": "dijiebiezheyang",
+   "vod_name": "嫡姐别这样",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/dijiebiezheyang.jpg",
+   "vod_remarks": "共91集·第1集免费",
+   "vod_class": "热门榜单",
+   "cat_ids": [
+    "rank"
+   ],
+   "eps_total": 91,
+   "detail_url": "https://chiguoduanju.com/detail/dijiebiezheyang",
+   "playlet_id": "11191",
+   "vod_play_url": "第1集$11191|21507",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "changshenglu",
+   "vod_name": "长生录",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/changshenglu.jpg",
+   "vod_remarks": "共42集·第1集免费",
+   "vod_class": "热门榜单",
+   "cat_ids": [
+    "rank"
+   ],
+   "eps_total": 42,
+   "detail_url": "https://chiguoduanju.com/detail/changshenglu",
+   "playlet_id": "11058",
+   "vod_play_url": "第1集$11058|21296#第2集$11058|21297#第3集$11058|21298#第21集$11058|21316#第22集$11058|21317#第23集$11058|21318#第24集$11058|21319#第25集$11058|21320#第26集$11058|21321#第27集$11058|21322#第28集$11058|21323#第29集$11058|21324#第30集$11058|21325#第31集$11058|21326#第32集$11058|21327#第33集$11058|21328#第34集$11058|21329#第35集$11058|21330#第36集$11058|21331#第37集$11058|21332#第38集$11058|21333#第39集$11058|21334#第40集$11058|21335#第41集$11058|21336#第42集$11058|21337",
+   "free_eps": [
+    1,
+    2,
+    3,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+   ]
+  },
+  {
+   "vod_id": "hddjhaogeguaiguai",
+   "vod_name": "好一个乖乖女",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/hddjhaogeguaiguai.jpg",
+   "vod_remarks": "共55集·第1集免费",
+   "vod_class": "热门榜单",
+   "cat_ids": [
+    "rank"
+   ],
+   "eps_total": 55,
+   "detail_url": "https://chiguoduanju.com/detail/hddjhaogeguaiguai",
+   "playlet_id": "12334",
+   "vod_play_url": "第1集$12334|26320#第21集$12334|26340#第22集$12334|26341#第23集$12334|26342#第24集$12334|26343#第25集$12334|26344#第26集$12334|26345#第27集$12334|26346#第28集$12334|26347#第29集$12334|26348#第30集$12334|26349#第31集$12334|26350#第32集$12334|26351#第33集$12334|26352#第34集$12334|26353#第35集$12334|26354#第36集$12334|26355#第37集$12334|26356#第38集$12334|26357#第39集$12334|26358#第40集$12334|26359#第41集$12334|26360#第42集$12334|26361#第43集$12334|26362#第44集$12334|26363#第45集$12334|26364#第46集$12334|26365#第47集$12334|26366#第48集$12334|26367#第49集$12334|26368#第50集$12334|26369#第51集$12334|26370#第52集$12334|26371#第53集$12334|26372#第54集$12334|26373#第55集$12334|26374",
+   "free_eps": [
+    1,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55
+   ]
+  },
+  {
+   "vod_id": "bingjiaoquanchenqiu",
+   "vod_name": "病娇权臣求着当赘夫",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/bingjiaoquanchenqiu.jpg",
+   "vod_remarks": "共60集·第1集免费",
+   "vod_class": "热门榜单",
+   "cat_ids": [
+    "rank"
+   ],
+   "eps_total": 60,
+   "detail_url": "https://chiguoduanju.com/detail/bingjiaoquanchenqiu",
+   "playlet_id": "10248",
+   "vod_play_url": "第1集$10248|19451",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "wodemeiyannu",
+   "vod_name": "我的美艳女上司",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/wodemeiyannu.jpg",
+   "vod_remarks": "共80集·第1集免费",
+   "vod_class": "热门榜单",
+   "cat_ids": [
+    "rank"
+   ],
+   "eps_total": 80,
+   "detail_url": "https://chiguoduanju.com/detail/wodemeiyannu",
+   "playlet_id": "11435",
+   "vod_play_url": "第1集$11435|22668",
+   "free_eps": [
+    1
+   ]
+  },
+  {
+   "vod_id": "xiuxianburugan",
+   "vod_name": "修仙不如干饭：我的伙房统治全宗",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/chiguo/img/xiuxianburugan.jpg",
+   "vod_remarks": "共83集·第1集免费",
+   "vod_class": "热门榜单",
+   "cat_ids": [
+    "rank"
+   ],
+   "eps_total": 83,
+   "detail_url": "https://chiguoduanju.com/detail/xiuxianburugan",
+   "playlet_id": "10119",
+   "vod_play_url": "第1集$10119|13447",
+   "free_eps": [
+    1
+   ]
+  }
+ ]
+}

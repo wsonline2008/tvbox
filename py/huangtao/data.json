@@ -1,0 +1,536 @@
+{
+ "categories": [
+  {
+   "id": "ai-duanju",
+   "name": "AI短剧",
+   "count": 20
+  },
+  {
+   "id": "ai-manju",
+   "name": "AI漫剧",
+   "count": 20
+  }
+ ],
+ "items": [
+  {
+   "vod_id": "34190",
+   "vod_name": "操完女友又操她闺蜜",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/34190.jpg",
+   "vod_remarks": "更新至3集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 3,
+   "vod_play_url": "第1集$34190|1#第2集$34190|2#第3集$34190|3",
+   "detail_url": "https://aihuangdou.com/video/34190/"
+  },
+  {
+   "vod_id": "34112",
+   "vod_name": "炮友满屋",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/34112.jpg",
+   "vod_remarks": "更新至3集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 3,
+   "vod_play_url": "第1集$34112|1#第2集$34112|2#第3集$34112|3",
+   "detail_url": "https://aihuangdou.com/video/34112/"
+  },
+  {
+   "vod_id": "43710",
+   "vod_name": "重生之揭穿学姐的另一幅面孔",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43710.jpg",
+   "vod_remarks": "更新至4集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 4,
+   "vod_play_url": "第1集$43710|1#第2集$43710|2#第3集$43710|3#第4集$43710|4",
+   "detail_url": "https://aihuangdou.com/video/43710/"
+  },
+  {
+   "vod_id": "43709",
+   "vod_name": "欲望公路",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43709.jpg",
+   "vod_remarks": "更新至6集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 6,
+   "vod_play_url": "第1集$43709|1#第2集$43709|2#第3集$43709|3#第4集$43709|4#第5集$43709|5#第6集$43709|6",
+   "detail_url": "https://aihuangdou.com/video/43709/"
+  },
+  {
+   "vod_id": "43701",
+   "vod_name": "邮轮禁忌之夜-荒岛第一次",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43701.jpg",
+   "vod_remarks": "更新至3集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 3,
+   "vod_play_url": "第1集$43701|1#第2集$43701|2#第3集$43701|3",
+   "detail_url": "https://aihuangdou.com/video/43701/"
+  },
+  {
+   "vod_id": "43692",
+   "vod_name": "演艺圈生存法则",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43692.jpg",
+   "vod_remarks": "更新至4集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 4,
+   "vod_play_url": "第1集$43692|1#第2集$43692|2#第3集$43692|3#第4集$43692|4",
+   "detail_url": "https://aihuangdou.com/video/43692/"
+  },
+  {
+   "vod_id": "43678",
+   "vod_name": "无间道之妙瓦底风云",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43678.jpg",
+   "vod_remarks": "更新至14集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 14,
+   "vod_play_url": "第1集$43678|1#第2集$43678|2#第3集$43678|3#第4集$43678|4#第5集$43678|5#第6集$43678|6#第7集$43678|7#第8集$43678|8#第9集$43678|9#第10集$43678|10#第11集$43678|11#第12集$43678|12#第13集$43678|13#第14集$43678|14",
+   "detail_url": "https://aihuangdou.com/video/43678/"
+  },
+  {
+   "vod_id": "43657",
+   "vod_name": "我在斗罗开后宫",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43657.jpg",
+   "vod_remarks": "更新至11集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 11,
+   "vod_play_url": "第1集$43657|1#第2集$43657|2#第3集$43657|3#第4集$43657|4#第5集$43657|5#第6集$43657|6#第7集$43657|7#第8集$43657|8#第9集$43657|9#第10集$43657|10#第11集$43657|11",
+   "detail_url": "https://aihuangdou.com/video/43657/"
+  },
+  {
+   "vod_id": "43651",
+   "vod_name": "我靠直播闯仙途",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43651.jpg",
+   "vod_remarks": "更新至6集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 6,
+   "vod_play_url": "第1集$43651|1#第2集$43651|2#第3集$43651|3#第4集$43651|4#第5集$43651|5#第6集$43651|6",
+   "detail_url": "https://aihuangdou.com/video/43651/"
+  },
+  {
+   "vod_id": "43644",
+   "vod_name": "我的副市长岳母",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43644.jpg",
+   "vod_remarks": "更新至3集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 3,
+   "vod_play_url": "第1集$43644|1#第2集$43644|2#第3集$43644|3",
+   "detail_url": "https://aihuangdou.com/video/43644/"
+  },
+  {
+   "vod_id": "43640",
+   "vod_name": "同学姐姐",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43640.jpg",
+   "vod_remarks": "更新至4集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 4,
+   "vod_play_url": "第1集$43640|1#第2集$43640|2#第3集$43640|3#第4集$43640|4",
+   "detail_url": "https://aihuangdou.com/video/43640/"
+  },
+  {
+   "vod_id": "43639",
+   "vod_name": "她们的禁忌游戏",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43639.jpg",
+   "vod_remarks": "更新至1集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 1,
+   "vod_play_url": "第1集$43639|1",
+   "detail_url": "https://aihuangdou.com/video/43639/"
+  },
+  {
+   "vod_id": "43638",
+   "vod_name": "生化危机3卡洛斯不打僵尸干吉儿",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43638.jpg",
+   "vod_remarks": "更新至1集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 1,
+   "vod_play_url": "第1集$43638|1",
+   "detail_url": "https://aihuangdou.com/video/43638/"
+  },
+  {
+   "vod_id": "43629",
+   "vod_name": "傻子觉醒性福人生",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43629.jpg",
+   "vod_remarks": "更新至4集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 4,
+   "vod_play_url": "第1集$43629|1#第2集$43629|2#第3集$43629|3#第4集$43629|4",
+   "detail_url": "https://aihuangdou.com/video/43629/"
+  },
+  {
+   "vod_id": "43624",
+   "vod_name": "全班穿越就我一男的",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43624.jpg",
+   "vod_remarks": "更新至5集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 5,
+   "vod_play_url": "第1集$43624|1#第2集$43624|2#第3集$43624|3#第4集$43624|4#第5集$43624|5",
+   "detail_url": "https://aihuangdou.com/video/43624/"
+  },
+  {
+   "vod_id": "43619",
+   "vod_name": "寝取善良的嫂子",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43619.jpg",
+   "vod_remarks": "更新至5集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 5,
+   "vod_play_url": "第1集$43619|1#第2集$43619|2#第3集$43619|3#第4集$43619|4#第5集$43619|5",
+   "detail_url": "https://aihuangdou.com/video/43619/"
+  },
+  {
+   "vod_id": "43614",
+   "vod_name": "妻孝",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43614.jpg",
+   "vod_remarks": "更新至5集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 5,
+   "vod_play_url": "第1集$43614|1#第2集$43614|2#第3集$43614|3#第4集$43614|4#第5集$43614|5",
+   "detail_url": "https://aihuangdou.com/video/43614/"
+  },
+  {
+   "vod_id": "43590",
+   "vod_name": "美丽新世界（漫剧版）",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43590.jpg",
+   "vod_remarks": "更新至24集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 24,
+   "vod_play_url": "第1集$43590|1#第2集$43590|2#第3集$43590|3#第4集$43590|4#第5集$43590|5#第6集$43590|6#第7集$43590|7#第8集$43590|8#第9集$43590|9#第10集$43590|10#第11集$43590|11#第12集$43590|12#第13集$43590|13#第14集$43590|14#第15集$43590|15#第16集$43590|16#第17集$43590|17#第18集$43590|18#第19集$43590|19#第20集$43590|20#第21集$43590|21#第22集$43590|22#第23集$43590|23#第24集$43590|24",
+   "detail_url": "https://aihuangdou.com/video/43590/"
+  },
+  {
+   "vod_id": "43572",
+   "vod_name": "来按摩的富婆胸好大",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43572.jpg",
+   "vod_remarks": "更新至5集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 5,
+   "vod_play_url": "第1集$43572|1#第2集$43572|2#第3集$43572|3#第4集$43572|4#第5集$43572|5",
+   "detail_url": "https://aihuangdou.com/video/43572/"
+  },
+  {
+   "vod_id": "43568",
+   "vod_name": "开局壮阳神功",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43568.jpg",
+   "vod_remarks": "更新至4集",
+   "vod_class": "AI短剧",
+   "cat_ids": [
+    "ai-duanju"
+   ],
+   "eps": 4,
+   "vod_play_url": "第1集$43568|1#第2集$43568|2#第3集$43568|3#第4集$43568|4",
+   "detail_url": "https://aihuangdou.com/video/43568/"
+  },
+  {
+   "vod_id": "22084",
+   "vod_name": "我的系统不对劲，行善积德反着来",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/22084.jpg",
+   "vod_remarks": "更新至12集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 12,
+   "vod_play_url": "第1集$22084|1#第2集$22084|2#第3集$22084|3#第4集$22084|4#第5集$22084|5#第6集$22084|6#第7集$22084|7#第8集$22084|8#第9集$22084|9#第10集$22084|10#第11集$22084|11#第12集$22084|12",
+   "detail_url": "https://aihuangdou.com/video/22084/"
+  },
+  {
+   "vod_id": "43696",
+   "vod_name": "拥有纯阳仙体我无敌了",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43696.jpg",
+   "vod_remarks": "更新至5集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 5,
+   "vod_play_url": "第1集$43696|1#第2集$43696|2#第3集$43696|3#第4集$43696|4#第5集$43696|5",
+   "detail_url": "https://aihuangdou.com/video/43696/"
+  },
+  {
+   "vod_id": "43668",
+   "vod_name": "无敌的我在异世界只想做爱",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43668.jpg",
+   "vod_remarks": "更新至10集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 10,
+   "vod_play_url": "第1集$43668|1#第2集$43668|2#第3集$43668|3#第4集$43668|4#第5集$43668|5#第6集$43668|6#第7集$43668|7#第8集$43668|8#第9集$43668|9#第10集$43668|10",
+   "detail_url": "https://aihuangdou.com/video/43668/"
+  },
+  {
+   "vod_id": "43647",
+   "vod_name": "我的双修道侣",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43647.jpg",
+   "vod_remarks": "更新至4集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 4,
+   "vod_play_url": "第1集$43647|1#第2集$43647|2#第3集$43647|3#第4集$43647|4",
+   "detail_url": "https://aihuangdou.com/video/43647/"
+  },
+  {
+   "vod_id": "43636",
+   "vod_name": "少妇白洁（漫剧版）",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43636.jpg",
+   "vod_remarks": "更新至5集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 5,
+   "vod_play_url": "第1集$43636|1#第2集$43636|2#第3集$43636|3#第4集$43636|4#第5集$43636|5",
+   "detail_url": "https://aihuangdou.com/video/43636/"
+  },
+  {
+   "vod_id": "43609",
+   "vod_name": "娘娘开门我来请安",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43609.jpg",
+   "vod_remarks": "更新至5集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 5,
+   "vod_play_url": "第1集$43609|1#第2集$43609|2#第3集$43609|3#第4集$43609|4#第5集$43609|5",
+   "detail_url": "https://aihuangdou.com/video/43609/"
+  },
+  {
+   "vod_id": "43580",
+   "vod_name": "柳神之极乐磨炼",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43580.jpg",
+   "vod_remarks": "更新至5集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 5,
+   "vod_play_url": "第1集$43580|1#第2集$43580|2#第3集$43580|3#第4集$43580|4#第5集$43580|5",
+   "detail_url": "https://aihuangdou.com/video/43580/"
+  },
+  {
+   "vod_id": "43577",
+   "vod_name": "聊斋_夜伴灵姬",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43577.jpg",
+   "vod_remarks": "更新至3集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 3,
+   "vod_play_url": "第1集$43577|1#第2集$43577|2#第3集$43577|3",
+   "detail_url": "https://aihuangdou.com/video/43577/"
+  },
+  {
+   "vod_id": "43550",
+   "vod_name": "将黄毛变成我的母狗",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43550.jpg",
+   "vod_remarks": "更新至3集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 3,
+   "vod_play_url": "第1集$43550|1#第2集$43550|2#第3集$43550|3",
+   "detail_url": "https://aihuangdou.com/video/43550/"
+  },
+  {
+   "vod_id": "43524",
+   "vod_name": "雌性友人",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43524.jpg",
+   "vod_remarks": "更新至6集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 6,
+   "vod_play_url": "第1集$43524|1#第2集$43524|2#第3集$43524|3#第4集$43524|4#第5集$43524|5#第6集$43524|6",
+   "detail_url": "https://aihuangdou.com/video/43524/"
+  },
+  {
+   "vod_id": "43411",
+   "vod_name": "转性后我祸乱修仙界",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43411.jpg",
+   "vod_remarks": "更新至6集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 6,
+   "vod_play_url": "第1集$43411|1#第2集$43411|2#第3集$43411|3#第4集$43411|4#第5集$43411|5#第6集$43411|6",
+   "detail_url": "https://aihuangdou.com/video/43411/"
+  },
+  {
+   "vod_id": "43402",
+   "vod_name": "重生之征服郭伯母第二季",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43402.jpg",
+   "vod_remarks": "更新至9集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 9,
+   "vod_play_url": "第1集$43402|1#第2集$43402|2#第3集$43402|3#第4集$43402|4#第5集$43402|5#第6集$43402|6#第7集$43402|7#第8集$43402|8#第9集$43402|9",
+   "detail_url": "https://aihuangdou.com/video/43402/"
+  },
+  {
+   "vod_id": "43389",
+   "vod_name": "雪中悍刀行",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43389.jpg",
+   "vod_remarks": "更新至1集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 1,
+   "vod_play_url": "第1集$43389|1",
+   "detail_url": "https://aihuangdou.com/video/43389/"
+  },
+  {
+   "vod_id": "43381",
+   "vod_name": "系统带我攻略弟弟（漫剧版）",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43381.jpg",
+   "vod_remarks": "更新至9集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 9,
+   "vod_play_url": "第1集$43381|1#第2集$43381|2#第3集$43381|3#第4集$43381|4#第5集$43381|5#第6集$43381|6#第7集$43381|7#第8集$43381|8#第9集$43381|9",
+   "detail_url": "https://aihuangdou.com/video/43381/"
+  },
+  {
+   "vod_id": "43375",
+   "vod_name": "西游女儿国",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43375.jpg",
+   "vod_remarks": "更新至5集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 5,
+   "vod_play_url": "第1集$43375|1#第2集$43375|2#第3集$43375|3#第4集$43375|4#第5集$43375|5",
+   "detail_url": "https://aihuangdou.com/video/43375/"
+  },
+  {
+   "vod_id": "43349",
+   "vod_name": "速通西游",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43349.jpg",
+   "vod_remarks": "更新至2集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 2,
+   "vod_play_url": "第1集$43349|1#第2集$43349|2",
+   "detail_url": "https://aihuangdou.com/video/43349/"
+  },
+  {
+   "vod_id": "43333",
+   "vod_name": "聂小倩",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43333.jpg",
+   "vod_remarks": "更新至5集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 5,
+   "vod_play_url": "第1集$43333|1#第2集$43333|2#第3集$43333|3#第4集$43333|4#第5集$43333|5",
+   "detail_url": "https://aihuangdou.com/video/43333/"
+  },
+  {
+   "vod_id": "43291",
+   "vod_name": "封神榜之狐媚",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43291.jpg",
+   "vod_remarks": "更新至6集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 6,
+   "vod_play_url": "第1集$43291|1#第2集$43291|2#第3集$43291|3#第4集$43291|4#第5集$43291|5#第6集$43291|6",
+   "detail_url": "https://aihuangdou.com/video/43291/"
+  },
+  {
+   "vod_id": "43283",
+   "vod_name": "穿越成了曹操",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43283.jpg",
+   "vod_remarks": "更新至6集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 6,
+   "vod_play_url": "第1集$43283|1#第2集$43283|2#第3集$43283|3#第4集$43283|4#第5集$43283|5#第6集$43283|6",
+   "detail_url": "https://aihuangdou.com/video/43283/"
+  },
+  {
+   "vod_id": "43247",
+   "vod_name": "爆操老祖宗",
+   "vod_pic": "https://cdn.jsdelivr.net/gh/wsonline2008/tvbox@master/py/huangtao/img/43247.jpg",
+   "vod_remarks": "更新至2集",
+   "vod_class": "AI漫剧",
+   "cat_ids": [
+    "ai-manju"
+   ],
+   "eps": 2,
+   "vod_play_url": "第1集$43247|1#第2集$43247|2",
+   "detail_url": "https://aihuangdou.com/video/43247/"
+  }
+ ]
+}
